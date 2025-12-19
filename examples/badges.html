@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AskUI - Badge Examples</title>
+  <link rel="stylesheet" href="../assets/colors.css">
+  <style>
+    body {
+      padding: 48px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    h1 {
+      margin-bottom: 8px;
+    }
+    
+    .subtitle {
+      color: var(--muted);
+      margin-bottom: 48px;
+    }
+    
+    section {
+      margin-bottom: 48px;
+    }
+    
+    h2 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: var(--foreground);
+    }
+    
+    .badge-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    
+    .code-block {
+      background: var(--muted-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      font-family: 'SF Mono', Monaco, monospace;
+      font-size: 13px;
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+    
+    .check-icon {
+      width: 12px;
+      height: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 class="h2">Badge Components</h1>
+  <p class="subtitle">Status indicators and labels for the AskUI design system</p>
+
+  <!-- Primary Badges -->
+  <section>
+    <h2>Primary Badge (Trust Indicators)</h2>
+    <div class="badge-row">
+      <span class="badge badge-primary">
+        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+          <path d="M20 6L9 17l-5-5"/>
+        </svg>
+        ISO 27001
+      </span>
+      <span class="badge badge-primary">
+        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+          <path d="M20 6L9 17l-5-5"/>
+        </svg>
+        GDPR Compliant
+      </span>
+      <span class="badge badge-primary">
+        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+          <path d="M20 6L9 17l-5-5"/>
+        </svg>
+        EU Hosting
+      </span>
+    </div>
+    <div class="code-block">
+      <code>&lt;span class="badge badge-primary"&gt;ISO 27001&lt;/span&gt;</code>
+    </div>
+  </section>
+
+  <!-- Secondary Badges -->
+  <section>
+    <h2>Secondary Badge</h2>
+    <div class="badge-row">
+      <span class="badge badge-secondary">Enterprise</span>
+      <span class="badge badge-secondary">Beta</span>
+      <span class="badge badge-secondary">New</span>
+    </div>
+    <div class="code-block">
+      <code>&lt;span class="badge badge-secondary"&gt;Enterprise&lt;/span&gt;</code>
+    </div>
+  </section>
+
+  <!-- Success Badges -->
+  <section>
+    <h2>Success Badge</h2>
+    <div class="badge-row">
+      <span class="badge badge-success">
+        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+          <path d="M20 6L9 17l-5-5"/>
+        </svg>
+        Active
+      </span>
+      <span class="badge badge-success">
+        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+          <path d="M20 6L9 17l-5-5"/>
+        </svg>
+        Verified
+      </span>
+      <span class="badge badge-success">
+        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+          <path d="M20 6L9 17l-5-5"/>
+        </svg>
+        Connected
+      </span>
+    </div>
+    <div class="code-block">
+      <code>&lt;span class="badge badge-success"&gt;Active&lt;/span&gt;</code>
+    </div>
+  </section>
+
+  <!-- Feature Badges -->
+  <section>
+    <h2>Feature Highlight</h2>
+    <div class="badge-row">
+      <span class="badge badge-primary">BYOM Support</span>
+      <span class="badge badge-primary">Any Device</span>
+      <span class="badge badge-primary">On-Premise</span>
+    </div>
+  </section>
+
+</body>
+</html>
+

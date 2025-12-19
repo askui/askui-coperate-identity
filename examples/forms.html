@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AskUI - Form Examples</title>
+  <link rel="stylesheet" href="../assets/colors.css">
+  <style>
+    body {
+      padding: 48px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    h1 { margin-bottom: 8px; }
+    .subtitle { color: var(--muted); margin-bottom: 48px; }
+    section { margin-bottom: 48px; }
+    h2 { font-size: 18px; font-weight: 600; margin-bottom: 16px; }
+
+    /* Form Styles */
+    .form-group { margin-bottom: 16px; }
+    
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+    
+    .form-input {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 16px;
+      font-family: inherit;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: white;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.1);
+    }
+    
+    .form-input::placeholder { color: #a1a1aa; }
+    
+    .form-input-error { border-color: var(--destructive); }
+    .form-input-error:focus {
+      border-color: var(--destructive);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+    }
+    
+    .form-helper { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .form-error { font-size: 12px; color: var(--destructive); margin-top: 6px; }
+    
+    .form-select {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 16px;
+      font-family: inherit;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: white;
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2371717a' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 16px;
+    }
+    
+    .form-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.1);
+    }
+    
+    .form-checkbox {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    
+    .form-checkbox input { display: none; }
+    
+    .checkbox-mark {
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--border);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+    
+    .form-checkbox input:checked + .checkbox-mark {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    
+    .form-checkbox input:checked + .checkbox-mark::after {
+      content: '';
+      width: 6px;
+      height: 10px;
+      border: solid white;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .divider {
+      border-top: 1px solid var(--border);
+      margin: 32px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 class="h2">Form Components</h1>
+  <p class="subtitle">Input fields and form elements for the AskUI design system</p>
+
+  <!-- Basic Inputs -->
+  <section>
+    <h2>Text Input</h2>
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input type="email" class="form-input" placeholder="you@company.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input type="password" class="form-input" placeholder="••••••••">
+    </div>
+  </section>
+
+  <!-- Input with Helper -->
+  <section>
+    <h2>Input with Helper Text</h2>
+    <div class="form-group">
+      <label class="form-label">API Key</label>
+      <input type="text" class="form-input" placeholder="sk-...">
+      <p class="form-helper">Your API key can be found in the dashboard settings.</p>
+    </div>
+  </section>
+
+  <!-- Input with Error -->
+  <section>
+    <h2>Input with Error</h2>
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input type="email" class="form-input form-input-error" value="invalid-email">
+      <p class="form-error">Please enter a valid email address.</p>
+    </div>
+  </section>
+
+  <!-- Select -->
+  <section>
+    <h2>Select Dropdown</h2>
+    <div class="form-group">
+      <label class="form-label">Industry</label>
+      <select class="form-select">
+        <option value="">Select an industry</option>
+        <option value="banking">Banking & Finance</option>
+        <option value="healthcare">Healthcare</option>
+        <option value="manufacturing">Manufacturing</option>
+        <option value="retail">Retail</option>
+        <option value="automotive">Automotive</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- Checkbox -->
+  <section>
+    <h2>Checkbox</h2>
+    <label class="form-checkbox">
+      <input type="checkbox">
+      <span class="checkbox-mark"></span>
+      <span>I agree to the terms and conditions</span>
+    </label>
+    <br><br>
+    <label class="form-checkbox">
+      <input type="checkbox" checked>
+      <span class="checkbox-mark"></span>
+      <span>Subscribe to newsletter</span>
+    </label>
+  </section>
+
+  <!-- Textarea -->
+  <section>
+    <h2>Textarea</h2>
+    <div class="form-group">
+      <label class="form-label">Message</label>
+      <textarea class="form-input form-textarea" rows="4" placeholder="Tell us about your use case..."></textarea>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Complete Contact Form -->
+  <section>
+    <h2>Complete Contact Form</h2>
+    <form>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input type="text" class="form-input" placeholder="John">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name</label>
+          <input type="text" class="form-input" placeholder="Doe">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Work Email</label>
+        <input type="email" class="form-input" placeholder="john@company.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Company</label>
+        <input type="text" class="form-input" placeholder="Acme Inc.">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Industry</label>
+        <select class="form-select">
+          <option value="">Select an industry</option>
+          <option value="banking">Banking & Finance</option>
+          <option value="healthcare">Healthcare</option>
+          <option value="manufacturing">Manufacturing</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message</label>
+        <textarea class="form-input form-textarea" rows="4" placeholder="Tell us about your automation needs..."></textarea>
+      </div>
+      <label class="form-checkbox" style="margin-bottom: 24px;">
+        <input type="checkbox">
+        <span class="checkbox-mark"></span>
+        <span>I agree to the privacy policy</span>
+      </label>
+      <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Request</button>
+    </form>
+  </section>
+
+</body>
+</html>
+

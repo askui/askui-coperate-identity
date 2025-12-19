@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AskUI - Button Examples</title>
+  <link rel="stylesheet" href="../assets/colors.css">
+  <style>
+    body {
+      padding: 48px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    h1 {
+      margin-bottom: 8px;
+    }
+    
+    .subtitle {
+      color: var(--muted);
+      margin-bottom: 48px;
+    }
+    
+    section {
+      margin-bottom: 48px;
+    }
+    
+    h2 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: var(--foreground);
+    }
+    
+    .button-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    
+    .code-block {
+      background: var(--muted-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      font-family: 'SF Mono', Monaco, monospace;
+      font-size: 13px;
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+    
+    .code-block code {
+      color: var(--foreground);
+    }
+    
+    .btn-icon {
+      width: 16px;
+      height: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 class="h2">Button Components</h1>
+  <p class="subtitle">Standard button variants for the AskUI design system</p>
+
+  <!-- Primary Buttons -->
+  <section>
+    <h2>Primary Button</h2>
+    <div class="button-row">
+      <button class="btn btn-primary">Book a Demo</button>
+      <button class="btn btn-primary">
+        Get Started
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </div>
+    <div class="code-block">
+      <code>&lt;button class="btn btn-primary"&gt;Book a Demo&lt;/button&gt;</code>
+    </div>
+  </section>
+
+  <!-- Secondary Buttons -->
+  <section>
+    <h2>Secondary Button</h2>
+    <div class="button-row">
+      <button class="btn btn-secondary">Learn More</button>
+      <button class="btn btn-secondary">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+        Add New
+      </button>
+    </div>
+    <div class="code-block">
+      <code>&lt;button class="btn btn-secondary"&gt;Learn More&lt;/button&gt;</code>
+    </div>
+  </section>
+
+  <!-- Outline Buttons -->
+  <section>
+    <h2>Outline Button</h2>
+    <div class="button-row">
+      <button class="btn btn-outline">Cancel</button>
+      <button class="btn btn-outline">View Documentation</button>
+    </div>
+    <div class="code-block">
+      <code>&lt;button class="btn btn-outline"&gt;Cancel&lt;/button&gt;</code>
+    </div>
+  </section>
+
+  <!-- Button Sizes -->
+  <section>
+    <h2>Button Sizes</h2>
+    <div class="button-row" style="align-items: center;">
+      <button class="btn btn-primary" style="padding: 8px 16px; font-size: 14px;">Small</button>
+      <button class="btn btn-primary">Default</button>
+      <button class="btn btn-primary" style="padding: 16px 32px; font-size: 18px;">Large</button>
+    </div>
+  </section>
+
+  <!-- CTA Button -->
+  <section>
+    <h2>Call-to-Action Button</h2>
+    <div class="button-row">
+      <button class="btn btn-primary" style="padding: 16px 32px; font-size: 18px; border-radius: 12px;">
+        Book a Demo
+        <svg class="btn-icon" style="width: 20px; height: 20px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </div>
+  </section>
+
+</body>
+</html>
+

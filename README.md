@@ -1,0 +1,205 @@
+# AskUI Corporate Identity
+
+<p align="center">
+  <img src="assets/logo-dark.svg" alt="AskUI Logo" width="80" height="80">
+</p>
+
+<p align="center">
+  <strong>Official brand guidelines and design system for AskUI</strong>
+</p>
+
+<p align="center">
+  <a href="https://askui.com">Website</a> •
+  <a href="#quick-start">Quick Start</a> •
+  <a href="CORPORATE_IDENTITY.md">Full Guidelines</a> •
+  <a href="COMPONENTS.md">UI Components</a> •
+  <a href="showcase.html">Live Demo</a>
+</p>
+
+---
+
+## Overview
+
+This repository contains the official corporate identity guidelines and UI component library for AskUI — the enterprise-ready computer use agent infrastructure. Use these resources to maintain brand consistency and quickly build UIs across all projects.
+
+**For Cursor Users:** This repo is optimized for use with Cursor AI. Reference the component files directly when building interfaces, and let Cursor help you apply the design system consistently.
+
+## Quick Start
+
+### Colors
+
+```css
+:root {
+  --primary: #16a34a;        /* Primary Green */
+  --foreground: #09090b;     /* Text/Headings */
+  --muted: #71717a;          /* Secondary text */
+  --border: #e4e4e7;         /* Borders */
+  --background: #ffffff;     /* Background */
+  --logo-purple: #282650;    /* Logo color */
+}
+```
+
+### Typography
+
+- **Font Family**: Inter
+- **Display**: 60px / 700 weight
+- **H1**: 48px / 700 weight  
+- **H2**: 36px / 600 weight
+- **Body**: 16px / 400 weight
+
+### Logo
+
+| Context | File |
+|---------|------|
+| Light backgrounds | `assets/logo-dark.svg` |
+| Dark backgrounds | `assets/logo-light.svg` |
+
+## Repository Structure
+
+```
+askui-ci/
+├── README.md                 # This file
+├── CORPORATE_IDENTITY.md     # Full brand guidelines
+├── COMPONENTS.md             # UI component library (copy-paste ready)
+├── showcase.html             # Interactive demo page
+├── assets/
+│   ├── logo-dark.svg        # Logo for light backgrounds
+│   ├── logo-light.svg       # Logo for dark backgrounds
+│   └── colors.css           # CSS variables & base styles
+└── examples/
+    ├── buttons.html         # Button component examples
+    ├── badges.html          # Badge component examples
+    ├── cards.html           # Card component examples
+    ├── forms.html           # Form component examples
+    ├── alerts.html          # Alert component examples
+    └── navigation.html      # Header/footer examples
+```
+
+## UI Components
+
+All components are documented in [`COMPONENTS.md`](COMPONENTS.md) with ready-to-copy HTML and CSS.
+
+| Component | Description | Example |
+|-----------|-------------|---------|
+| **Buttons** | Primary, secondary, outline, ghost | [buttons.html](examples/buttons.html) |
+| **Badges** | Trust badges, status indicators | [badges.html](examples/badges.html) |
+| **Cards** | Feature cards, pricing cards, hover cards | [cards.html](examples/cards.html) |
+| **Forms** | Inputs, selects, checkboxes, textareas | [forms.html](examples/forms.html) |
+| **Alerts** | Success, error, warning, info messages | [alerts.html](examples/alerts.html) |
+| **Navigation** | Header nav, footer | [navigation.html](examples/navigation.html) |
+| **CTA Sections** | Light and dark call-to-action blocks | [showcase.html](showcase.html) |
+| **Hero Sections** | Landing page hero layouts | [COMPONENTS.md](COMPONENTS.md#hero-sections) |
+| **Modals** | Dialog overlays | [COMPONENTS.md](COMPONENTS.md#modals) |
+| **Tables** | Data tables | [COMPONENTS.md](COMPONENTS.md#tables) |
+
+## Usage
+
+### With Cursor AI
+
+Reference this repository in your Cursor workspace to let the AI apply the design system:
+
+1. **Clone to your project:**
+   ```bash
+   git clone https://github.com/askui/corporate-identity.git docs/ci
+   ```
+
+2. **Reference in prompts:**
+   ```
+   "Use the AskUI design system from docs/ci/COMPONENTS.md to build a contact form"
+   "Apply the button styles from docs/ci/assets/colors.css"
+   "Create a pricing page following the cards in docs/ci/examples/cards.html"
+   ```
+
+3. **Add to Cursor context:**
+   Open the component files in Cursor to give the AI full context of the design system.
+
+### View the Showcase
+
+```bash
+# Clone the repository
+git clone https://github.com/askui/corporate-identity.git
+cd corporate-identity
+
+# Serve locally (Python)
+python3 -m http.server 8080
+
+# Open in browser
+open http://localhost:8080/showcase.html
+```
+
+### Import CSS Variables
+
+```html
+<link rel="stylesheet" href="assets/colors.css">
+```
+
+Or copy the variables directly:
+
+```css
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --primary: #16a34a;
+  --primary-hover: #15803d;
+  --foreground: #09090b;
+  --muted: #71717a;
+  --muted-bg: #f4f4f5;
+  --border: #e4e4e7;
+  --background: #ffffff;
+  --success: #22c55e;
+  --destructive: #dc2626;
+  --radius: 8px;
+  --radius-lg: 12px;
+}
+```
+
+## Brand Elements
+
+### Primary Button
+
+```html
+<button style="
+  background: #16a34a;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 500;
+  border: none;
+">
+  Book a Demo
+</button>
+```
+
+### Trust Badge
+
+```html
+<span style="
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f0fdf4;
+  color: #16a34a;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  font-size: 14px;
+">
+  ✓ ISO 27001 Certified
+</span>
+```
+
+## Enterprise Credentials
+
+Always include these trust indicators where appropriate:
+
+- **ISO 27001** Certified
+- **GDPR** Compliant
+- **On-Premise** Available
+- **BYOM** (Bring Your Own Model) Support
+- **EU Hosting** Available
+
+## License
+
+© 2025 AskUI GmbH. All rights reserved.
+
+These brand assets are provided for authorized use only. For usage permissions, contact [info@askui.com](mailto:info@askui.com).
+
