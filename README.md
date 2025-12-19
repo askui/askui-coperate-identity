@@ -11,8 +11,9 @@
 <p align="center">
   <a href="https://askui.com">Website</a> •
   <a href="#quick-start">Quick Start</a> •
-  <a href="CORPORATE_IDENTITY.md">Full Guidelines</a> •
+  <a href="CORPORATE_IDENTITY.md">Brand Guidelines</a> •
   <a href="COMPONENTS.md">UI Components</a> •
+  <a href="ICONS.md">Icon Library</a> •
   <a href="showcase.html">Live Demo</a>
 </p>
 
@@ -61,6 +62,7 @@ askui-ci/
 ├── README.md                 # This file
 ├── CORPORATE_IDENTITY.md     # Full brand guidelines
 ├── COMPONENTS.md             # UI component library (copy-paste ready)
+├── ICONS.md                  # SVG icon library (60+ icons)
 ├── showcase.html             # Interactive demo page
 ├── assets/
 │   ├── logo-dark.svg        # Logo for light backgrounds
@@ -72,7 +74,8 @@ askui-ci/
     ├── cards.html           # Card component examples
     ├── forms.html           # Form component examples
     ├── alerts.html          # Alert component examples
-    └── navigation.html      # Header/footer examples
+    ├── navigation.html      # Header/footer examples
+    └── icons.html           # Icon library preview (click to copy)
 ```
 
 ## UI Components
@@ -91,6 +94,32 @@ All components are documented in [`COMPONENTS.md`](COMPONENTS.md) with ready-to-
 | **Hero Sections** | Landing page hero layouts | [COMPONENTS.md](COMPONENTS.md#hero-sections) |
 | **Modals** | Dialog overlays | [COMPONENTS.md](COMPONENTS.md#modals) |
 | **Tables** | Data tables | [COMPONENTS.md](COMPONENTS.md#tables) |
+
+## Icon Library
+
+60+ SVG icons organized by category. See [`ICONS.md`](ICONS.md) for full documentation or [preview them interactively](examples/icons.html).
+
+| Category | Icons |
+|----------|-------|
+| **Navigation** | arrow-right, arrow-left, chevron-down, external-link, menu, home |
+| **Actions** | check, x, plus, search, edit, trash, copy, download, settings, filter |
+| **Status** | check-circle, x-circle, alert-triangle, info, loader, clock, activity |
+| **Security** | shield, shield-check, lock, unlock, key, eye, eye-off |
+| **Devices** | monitor, smartphone, server, cloud, database, terminal, code |
+| **Automation** | play, pause, zap, cpu, bot, workflow, layers, target |
+| **Social** | github, linkedin, x-twitter, youtube, mail |
+
+### Quick Usage
+
+```html
+<!-- Inline SVG with currentColor -->
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+  <path d="M20 6L9 17l-5-5"/>
+</svg>
+
+<!-- With custom color -->
+<svg style="color: #16a34a;" ...>
+```
 
 ## Usage
 
