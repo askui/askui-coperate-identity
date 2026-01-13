@@ -1,0 +1,66 @@
+<svg width="1584" height="396" viewBox="0 0 1584 396" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>AskUI LinkedIn Personal Profile Banner</title>
+
+  <defs>
+    <!-- Gradient for abstract shapes -->
+    <linearGradient id="greenGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#16a34a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#22c55e;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="purpleGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#282650;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#4338ca;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="softGreen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#16a34a;stop-opacity:0.15" />
+      <stop offset="100%" style="stop-color:#22c55e;stop-opacity:0.05" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1584" height="396" fill="#ffffff"/>
+
+  <!-- Large abstract blob - left side -->
+  <ellipse cx="150" cy="200" rx="300" ry="250" fill="url(#softGreen)" />
+
+  <!-- Flowing curves -->
+  <path d="M0 350 Q 200 250 450 300 T 900 200 T 1400 280" stroke="#16a34a" stroke-width="3" fill="none" opacity="0.2"/>
+  <path d="M0 380 Q 300 300 600 350 T 1200 250" stroke="#22c55e" stroke-width="2" fill="none" opacity="0.15"/>
+  <path d="M-50 150 Q 200 100 500 180 T 1000 120" stroke="#282650" stroke-width="2" fill="none" opacity="0.1"/>
+
+  <!-- Abstract circles - varying sizes and opacities -->
+  <circle cx="80" cy="80" r="60" fill="#16a34a" opacity="0.12"/>
+  <circle cx="200" cy="320" r="80" fill="#22c55e" opacity="0.08"/>
+  <circle cx="450" cy="50" r="40" fill="#282650" opacity="0.1"/>
+  <circle cx="350" cy="180" r="25" fill="#16a34a" opacity="0.15"/>
+  <circle cx="550" cy="300" r="35" fill="#22c55e" opacity="0.1"/>
+  <circle cx="700" cy="80" r="50" fill="#16a34a" opacity="0.06"/>
+  <circle cx="600" cy="200" r="20" fill="#282650" opacity="0.12"/>
+
+  <!-- Accent dots -->
+  <circle cx="120" cy="150" r="8" fill="#16a34a" opacity="0.4"/>
+  <circle cx="280" cy="100" r="6" fill="#22c55e" opacity="0.5"/>
+  <circle cx="400" cy="280" r="7" fill="#282650" opacity="0.3"/>
+  <circle cx="520" cy="120" r="5" fill="#16a34a" opacity="0.5"/>
+  <circle cx="650" cy="320" r="6" fill="#22c55e" opacity="0.4"/>
+  <circle cx="180" cy="250" r="4" fill="#282650" opacity="0.4"/>
+  <circle cx="480" cy="180" r="5" fill="#16a34a" opacity="0.35"/>
+
+  <!-- Geometric accents -->
+  <rect x="300" y="60" width="40" height="40" rx="8" fill="#16a34a" opacity="0.1" transform="rotate(15, 320, 80)"/>
+  <rect x="580" y="250" width="30" height="30" rx="6" fill="#282650" opacity="0.08" transform="rotate(-10, 595, 265)"/>
+
+  <!-- Connecting lines -->
+  <line x1="120" y1="150" x2="280" y2="100" stroke="#16a34a" stroke-width="1" opacity="0.2"/>
+  <line x1="280" y1="100" x2="400" y2="280" stroke="#22c55e" stroke-width="1" opacity="0.15"/>
+  <line x1="520" y1="120" x2="650" y2="320" stroke="#16a34a" stroke-width="1" opacity="0.15"/>
+
+  <!-- Main text - right aligned to corner -->
+  <text x="1504" y="170" font-family="Inter, -apple-system, system-ui, sans-serif" font-size="64" font-weight="700" fill="#09090b" text-anchor="end">
+    AskUI
+  </text>
+  <text x="1504" y="230" font-family="Inter, -apple-system, system-ui, sans-serif" font-size="24" font-weight="400" fill="#71717a" text-anchor="end">
+    Run AI Agents on Any Device
+  </text>
+
+</svg>
