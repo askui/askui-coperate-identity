@@ -2,6 +2,8 @@
 
 Ready-to-use UI components following the AskUI design system. Copy and paste these into your projects.
 
+> **Blazor developers:** For Blazor-specific component examples using BlazorBlueprint + Tailwind CSS, see [`BLAZOR.md`](BLAZOR.md).
+
 ## Table of Contents
 
 - [Setup](#setup)

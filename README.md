@@ -13,6 +13,7 @@
   <a href="#quick-start">Quick Start</a> •
   <a href="CORPORATE_IDENTITY.md">Brand Guidelines</a> •
   <a href="COMPONENTS.md">UI Components</a> •
+  <a href="BLAZOR.md">Blazor Guide</a> •
   <a href="ICONS.md">Icon Library</a> •
   <a href="showcase.html">Live Demo</a>
 </p>
@@ -23,7 +24,7 @@
 
 This repository contains the official corporate identity guidelines and UI component library for AskUI — the enterprise-ready computer use agent infrastructure. Use these resources to maintain brand consistency and quickly build UIs across all projects.
 
-**For Cursor Users:** This repo is optimized for use with Cursor AI. Reference the component files directly when building interfaces, and let Cursor help you apply the design system consistently.
+**For AI-assisted development:** This repo is optimized for use with Cursor AI and Claude Code. Reference the component files directly when building interfaces, and let the AI help you apply the design system consistently.
 
 ## Quick Start
 
@@ -61,13 +62,15 @@ This repository contains the official corporate identity guidelines and UI compo
 askui-ci/
 ├── README.md                 # This file
 ├── CORPORATE_IDENTITY.md     # Full brand guidelines
-├── COMPONENTS.md             # UI component library (copy-paste ready)
-├── ICONS.md                  # SVG icon library (60+ icons)
+├── COMPONENTS.md             # UI component library (HTML/CSS, copy-paste ready)
+├── BLAZOR.md                 # Blazor integration guide (BlazorBlueprint + Tailwind)
+├── ICONS.md                  # Icon library (Lucide) with HTML, React, Vue & Blazor usage
 ├── showcase.html             # Interactive demo page
 ├── assets/
 │   ├── logo-dark.svg        # Logo for light backgrounds
 │   ├── logo-light.svg       # Logo for dark backgrounds
-│   └── colors.css           # CSS variables & base styles
+│   ├── colors.css           # CSS variables & base styles (hex)
+│   └── theme-blazor.css     # Blazor theme (OKLCH, with dark mode)
 └── examples/
     ├── buttons.html         # Button component examples
     ├── badges.html          # Badge component examples
@@ -79,6 +82,8 @@ askui-ci/
 ```
 
 ## UI Components
+
+### HTML/CSS
 
 All components are documented in [`COMPONENTS.md`](COMPONENTS.md) with ready-to-copy HTML and CSS.
 
@@ -94,6 +99,22 @@ All components are documented in [`COMPONENTS.md`](COMPONENTS.md) with ready-to-
 | **Hero Sections** | Landing page hero layouts | [COMPONENTS.md](COMPONENTS.md#hero-sections) |
 | **Modals** | Dialog overlays | [COMPONENTS.md](COMPONENTS.md#modals) |
 | **Tables** | Data tables | [COMPONENTS.md](COMPONENTS.md#tables) |
+
+### Blazor (BlazorBlueprint + Tailwind CSS)
+
+For Blazor applications, use **BlazorBlueprint** components with the AskUI OKLCH theme. Full guide: [`BLAZOR.md`](BLAZOR.md).
+
+| HTML Component | Blazor Equivalent |
+|----------------|-------------------|
+| `<button class="btn btn-primary">` | `<Button>` |
+| `<button class="btn btn-outline">` | `<Button Variant="ButtonVariant.Outline">` |
+| `<span class="badge">` | `<Badge>` |
+| `<div class="card">` | `<Card>` + `<CardHeader>` + `<CardContent>` |
+| `<input class="form-input">` | `<Input @bind-Value="...">` |
+| `<div class="alert">` | `<Alert Variant="AlertVariant.Success">` |
+| `<div class="modal-overlay">` | `<Dialog>` |
+| `<table class="table">` | `<DataTable>` |
+| Inline SVG icons | `<LucideIcon Name="..." />` |
 
 ## Icon Library
 
@@ -123,9 +144,9 @@ All components are documented in [`COMPONENTS.md`](COMPONENTS.md) with ready-to-
 
 ## Usage
 
-### With Cursor AI
+### With AI Assistants (Cursor / Claude Code)
 
-Reference this repository in your Cursor workspace to let the AI apply the design system:
+Reference this repository in your workspace to let the AI apply the design system:
 
 1. **Clone to your project:**
    ```bash
@@ -137,10 +158,12 @@ Reference this repository in your Cursor workspace to let the AI apply the desig
    "Use the AskUI design system from docs/ci/COMPONENTS.md to build a contact form"
    "Apply the button styles from docs/ci/assets/colors.css"
    "Create a pricing page following the cards in docs/ci/examples/cards.html"
+   "Build a Blazor dashboard using the guide in docs/ci/BLAZOR.md"
    ```
 
-3. **Add to Cursor context:**
-   Open the component files in Cursor to give the AI full context of the design system.
+3. **Add to context:**
+   - **Cursor:** Open the component files in Cursor to give the AI full context.
+   - **Claude Code:** Add the repo path to your `CLAUDE.md` for automatic context.
 
 ### View the Showcase
 
@@ -158,29 +181,17 @@ open http://localhost:8080/showcase.html
 
 ### Import CSS Variables
 
+**HTML/CSS projects:**
 ```html
 <link rel="stylesheet" href="assets/colors.css">
 ```
 
-Or copy the variables directly:
-
-```css
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-
-:root {
-  --primary: #16a34a;
-  --primary-hover: #15803d;
-  --foreground: #09090b;
-  --muted: #71717a;
-  --muted-bg: #f4f4f5;
-  --border: #e4e4e7;
-  --background: #ffffff;
-  --success: #22c55e;
-  --destructive: #dc2626;
-  --radius: 8px;
-  --radius-lg: 12px;
-}
+**Blazor projects (OKLCH + dark mode):**
+```html
+<link rel="stylesheet" href="assets/theme-blazor.css">
 ```
+
+See [`BLAZOR.md`](BLAZOR.md) for the complete Blazor setup with BlazorBlueprint + Tailwind CSS.
 
 ## Brand Elements
 
@@ -228,7 +239,7 @@ Always include these trust indicators where appropriate:
 
 ## License
 
-© 2025 AskUI GmbH. All rights reserved.
+© 2026 AskUI GmbH. All rights reserved.
 
 These brand assets are provided for authorized use only. For usage permissions, contact [info@askui.com](mailto:info@askui.com).
 

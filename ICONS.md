@@ -65,10 +65,42 @@ import { Search } from 'lucide-vue-next';
 </script>
 ```
 
+### Blazor (BlazorBlueprint)
+
+```bash
+dotnet add package BlazorBlueprint.Icons
+```
+
+```razor
+@using BlazorBlueprint.Icons.Lucide.Components
+
+<!-- Basic icon -->
+<LucideIcon Name="search" />
+
+<!-- With explicit size -->
+<LucideIcon Name="check" Size="16" />
+
+<!-- With Tailwind CSS classes -->
+<LucideIcon Name="shield-check" Class="h-5 w-5 text-primary" />
+
+<!-- Inside a BlazorBlueprint Button -->
+<Button>
+    <LucideIcon Name="download" Size="16" />
+    Download
+</Button>
+
+<!-- Icon-only button -->
+<Button Size="ButtonSize.Icon" AriaLabel="Settings">
+    <LucideIcon Name="settings" Size="20" />
+</Button>
+```
+
+See [`BLAZOR.md`](BLAZOR.md) for the complete Blazor integration guide.
+
 ### Direct SVG
 ```html
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" 
-     fill="none" stroke="currentColor" stroke-width="2" 
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+     fill="none" stroke="currentColor" stroke-width="2"
      stroke-linecap="round" stroke-linejoin="round">
   <circle cx="11" cy="11" r="8"/>
   <path d="m21 21-4.3-4.3"/>

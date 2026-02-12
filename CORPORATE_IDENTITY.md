@@ -17,22 +17,37 @@
 
 ### Primary Palette
 
-| Role | Hex | RGB | HSL | Usage |
-|------|-----|-----|-----|-------|
-| **Primary** | `#16a34a` | 22, 163, 74 | 142° 71% 45% | CTAs, buttons, links, accents |
-| **Foreground** | `#09090b` | 9, 9, 11 | 240° 10% 4% | Headlines, primary text |
-| **Muted Foreground** | `#71717a` | 113, 113, 122 | 240° 5% 45% | Secondary text, captions |
-| **Background** | `#ffffff` | 255, 255, 255 | 0° 0% 100% | Page background |
-| **Muted Background** | `#f4f4f5` | 244, 244, 245 | 240° 5% 96% | Cards, sections |
-| **Border** | `#e4e4e7` | 228, 228, 231 | 240° 5% 90% | Dividers, card borders |
+| Role | Hex | OKLCH | Usage |
+|------|-----|-------|-------|
+| **Primary** | `#16a34a` | `oklch(0.62 0.19 150)` | CTAs, buttons, links, accents |
+| **Foreground** | `#09090b` | `oklch(0.15 0 0)` | Headlines, primary text |
+| **Muted Foreground** | `#71717a` | `oklch(0.55 0 0)` | Secondary text, captions |
+| **Background** | `#ffffff` | `oklch(0.99 0 0)` | Page background |
+| **Muted Background** | `#f4f4f5` | `oklch(0.97 0 0)` | Cards, sections |
+| **Border** | `#e4e4e7` | `oklch(0.92 0 0)` | Dividers, card borders |
 
 ### Extended Palette
 
-| Role | Hex | RGB | Usage |
-|------|-----|-----|-------|
-| **Logo Purple** | `#282650` | 40, 38, 80 | Logo mark, brand identity |
-| **Success** | `#22c55e` | 34, 197, 94 | Checkmarks, positive states |
-| **Destructive** | `#dc2626` | 220, 38, 38 | Errors, warnings |
+| Role | Hex | OKLCH | Usage |
+|------|-----|-------|-------|
+| **Logo Purple** | `#282650` | — | Logo mark, brand identity |
+| **Success** | `#22c55e` | `oklch(0.55 0.20 142)` | Checkmarks, positive states |
+| **Destructive** | `#dc2626` | `oklch(0.577 0.245 27.325)` | Errors, warnings |
+| **Info** | `#3b82f6` | `oklch(0.50 0.20 255)` | Informational messages |
+| **Warning** | `#f59e0b` | `oklch(0.68 0.18 55)` | Caution states |
+
+### Dark Mode Palette
+
+| Role | Hex | OKLCH |
+|------|-----|-------|
+| **Primary** | `#22c55e` | `oklch(0.65 0.20 150)` |
+| **Foreground** | `#fafafa` | `oklch(0.985 0 0)` |
+| **Background** | `#09090b` | `oklch(0.145 0 0)` |
+| **Muted Foreground** | `#a1a1aa` | `oklch(0.708 0 0)` |
+| **Muted Background** | `#27272a` | `oklch(0.269 0 0)` |
+| **Border** | `#27272a` | `oklch(0.269 0 0)` |
+
+Dark mode is activated via the `.dark` CSS class on the root element. See `assets/colors.css` (hex) or `assets/theme-blazor.css` (OKLCH) for the full variable set.
 
 ### Text Hierarchy
 
@@ -204,36 +219,43 @@ font-weight: 500;
 
 ## CSS Variables
 
+### Hex (for HTML/CSS projects)
+
+See `assets/colors.css` — includes all color, typography, spacing, and shadow variables.
+
 ```css
 :root {
-  /* Colors */
-  --primary: 142 71% 45%;
-  --primary-foreground: 0 0% 100%;
-  
-  --secondary: 240 5% 96%;
-  --secondary-foreground: 240 10% 4%;
-  
-  --muted: 240 5% 96%;
-  --muted-foreground: 240 5% 45%;
-  
-  --accent: 142 71% 45%;
-  --accent-foreground: 0 0% 100%;
-  
-  --destructive: 0 84% 60%;
-  
-  --background: 0 0% 100%;
-  --foreground: 240 10% 4%;
-  
-  --card: 0 0% 100%;
-  --card-foreground: 240 10% 4%;
-  
-  --border: 240 5% 90%;
-  --ring: 142 71% 45%;
-  
-  /* Spacing */
+  --primary: #16a34a;
+  --primary-foreground: #ffffff;
+  --foreground: #09090b;
+  --muted: #71717a;
+  --muted-bg: #f4f4f5;
+  --background: #ffffff;
+  --border: #e4e4e7;
+  --ring: #16a34a;
+  --radius: 8px;
+}
+```
+
+### OKLCH (for Blazor / BlazorBlueprint projects)
+
+See `assets/theme-blazor.css` — includes all design tokens in OKLCH color space with full dark mode support.
+
+```css
+:root {
+  --primary: oklch(0.62 0.19 150);
+  --primary-foreground: oklch(1 0 0);
+  --foreground: oklch(0.15 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.55 0 0);
+  --background: oklch(0.99 0 0);
+  --border: oklch(0.92 0 0);
+  --ring: oklch(0.62 0.19 150);
   --radius: 0.5rem;
 }
 ```
+
+See [`BLAZOR.md`](BLAZOR.md) for the full Blazor integration guide.
 
 ---
 
@@ -327,4 +349,4 @@ const colors = {
 
 ---
 
-*Based on askui.com · Last updated: December 2024*
+*Based on askui.com · Last updated: February 2026*
