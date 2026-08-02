@@ -93,137 +93,182 @@ Copy the theme file from `assets/theme-blazor.css` into your project's `wwwroot/
 
 The theme uses **OKLCH color space** for perceptually uniform colors. This is the same theme used in the reference Blazor project.
 
+Note that `--background` is `#fafafa`, not pure white, and `--ring` is
+ink rather than green — green is reserved for actions and pass verdicts.
+See [`CORPORATE_IDENTITY.md`](CORPORATE_IDENTITY.md) for the reasoning.
+
 ```css
+/* assets/theme-blazor.css, reproduced in full. This file is the
+   authority; if you edit anything, edit it there. */
+
+/**
+ * AskUI Corporate Identity - Blazor Theme (OKLCH)
+ *
+ * Drop-in theme file for Blazor projects using BlazorBlueprint + Tailwind CSS.
+ * Uses OKLCH color space for perceptually uniform colors.
+ *
+ * Converted from the hex palette in assets/colors.css, which is itself
+ * read out of askui.com. If this file and the site disagree, the site
+ * is right. See CORPORATE_IDENTITY.md.
+ *
+ * Usage:
+ *   Copy to your project's wwwroot/css/theme.css
+ *   Load BEFORE blazorblueprint.css in your App.razor / index.html
+ *
+ * See BLAZOR.md for full integration guide.
+ */
+
 :root {
-  /* Core */
-  --background: oklch(0.99 0 0);
-  --foreground: oklch(0.15 0 0);
+  /* Core — background is #fafafa, not pure white */
+  --background: oklch(0.985 0 89.9);          /* #fafafa */
+  --foreground: oklch(0.195 0.002 106.6);     /* #151514 */
 
-  /* Primary — AskUI Green (#16a34a) */
-  --primary: oklch(0.62 0.19 150);
-  --primary-foreground: oklch(1 0 0);
+  /* Cards & Popovers — same plane as the page; hairlines do the work */
+  --card: oklch(0.985 0 89.9);                /* #fafafa */
+  --card-foreground: oklch(0.195 0.002 106.6);
+  --popover: oklch(0.985 0 89.9);
+  --popover-foreground: oklch(0.195 0.002 106.6);
 
-  /* Secondary */
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.15 0 0);
+  /* Primary — AskUI Green (#15803d). Also the pass verdict: see the
+     "one hue" rule in CORPORATE_IDENTITY.md */
+  --primary: oklch(0.527 0.137 150.1);        /* #15803d */
+  --primary-hover: oklch(0.461 0.118 150.5);  /* #116a33 */
+  --primary-foreground: oklch(1 0 89.9);
 
-  /* Muted */
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.55 0 0);
-
-  /* Cards & Popovers */
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.15 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.15 0 0);
-
-  /* Accent */
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.15 0 0);
+  /* Secondary / Muted / Accent — the raised step #f1f1f0 */
+  --secondary: oklch(0.958 0.001 106.4);      /* #f1f1f0 */
+  --secondary-foreground: oklch(0.195 0.002 106.6);
+  --muted: oklch(0.958 0.001 106.4);          /* #f1f1f0 */
+  --muted-foreground: oklch(0.544 0.002 145.5); /* #6f706f */
+  --body-foreground: oklch(0.366 0.002 145.5);  /* #3e3f3e */
+  --accent: oklch(0.958 0.001 106.4);
+  --accent-foreground: oklch(0.195 0.002 106.6);
 
   /* Destructive */
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(1 0 0);
+  --destructive: oklch(0.577 0.215 27.3);     /* #dc2626 */
+  --destructive-foreground: oklch(1 0 89.9);
 
-  /* Borders & Inputs */
-  --border: oklch(0.92 0 0);
-  --input: oklch(0.92 0 0);
-  --ring: oklch(0.62 0.19 150);
+  /* Borders & Inputs — the focus ring is INK, not green */
+  --border: oklch(0.924 0.003 106.5);         /* #e6e6e4 */
+  --border-subtle: oklch(0.952 0.001 106.4);  /* #efefee */
+  --input: oklch(0.924 0.003 106.5);
+  --ring: oklch(0.195 0.002 106.6);           /* #151514 */
 
-  /* Radius */
-  --radius: 0.5rem;
+  /* Radius — 6px */
+  --radius: 0.375rem;
 
-  /* Alerts */
-  --alert-success: oklch(0.55 0.20 142);
-  --alert-success-foreground: oklch(0.30 0.09 142);
-  --alert-success-bg: oklch(0.993 0.003 142);
-  --alert-info: oklch(0.50 0.20 255);
-  --alert-info-foreground: oklch(0.30 0.10 255);
-  --alert-info-bg: oklch(0.993 0.003 255);
-  --alert-warning: oklch(0.68 0.18 55);
-  --alert-warning-foreground: oklch(0.35 0.10 55);
-  --alert-warning-bg: oklch(0.995 0.003 55);
-  --alert-danger: oklch(0.55 0.22 27);
-  --alert-danger-foreground: oklch(0.30 0.12 27);
-  --alert-danger-bg: oklch(0.993 0.003 27);
+  /* Evidence scope — dark panels for real run artifacts only */
+  --scope: oklch(0.186 0.002 106.6);          /* #131312 */
+  --scope-2: oklch(0.217 0.002 106.6);        /* #1a1a19 */
+  --scope-line: oklch(0.284 0.004 106.6);     /* #2a2a28 */
+  --scope-foreground: oklch(0.878 0.004 106.5); /* #d7d7d4 */
+  --scope-muted: oklch(0.615 0.009 106.7);    /* #85857f */
+
+  /* Charts — the neutral ramp plus the one green, so a chart reads as
+     part of the page rather than as a separate visual language */
+  --chart-1: oklch(0.527 0.137 150.1);        /* green */
+  --chart-2: oklch(0.366 0.002 145.5);        /* body */
+  --chart-3: oklch(0.544 0.002 145.5);        /* muted */
+  --chart-4: oklch(0.695 0.003 128.5);        /* faint */
+  --chart-5: oklch(0.461 0.118 150.5);        /* green, deep */
 
   /* Sidebar */
   --sidebar-width: 16rem;
   --sidebar-width-icon: 3rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.15 0 0);
-  --sidebar-primary: oklch(0.62 0.19 150);
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.15 0 0);
-  --sidebar-border: oklch(0.92 0 0);
-  --sidebar-ring: oklch(0.62 0.19 150);
+  --sidebar: oklch(0.958 0.001 106.4);        /* #f1f1f0 */
+  --sidebar-foreground: oklch(0.195 0.002 106.6);
+  --sidebar-primary: oklch(0.527 0.137 150.1);
+  --sidebar-primary-foreground: oklch(1 0 89.9);
+  --sidebar-accent: oklch(0.924 0.003 106.5);
+  --sidebar-accent-foreground: oklch(0.195 0.002 106.6);
+  --sidebar-border: oklch(0.924 0.003 106.5);
+  --sidebar-ring: oklch(0.195 0.002 106.6);
 
-  /* Charts */
-  --chart-1: oklch(0.81 0.1 252);
-  --chart-2: oklch(0.62 0.19 260);
-  --chart-3: oklch(0.55 0.22 263);
-  --chart-4: oklch(0.49 0.22 264);
-  --chart-5: oklch(0.42 0.18 266);
+  /* Alerts */
+  --alert-success: oklch(0.527 0.137 150.1);          /* #15803d */
+  --alert-success-foreground: oklch(0.527 0.137 150.1);
+  --alert-success-bg: oklch(0.960 0.012 145.5);       /* #edf4ed */
+  --alert-danger: oklch(0.577 0.215 27.3);            /* #dc2626 */
+  --alert-danger-foreground: oklch(0.577 0.215 27.3);
+  --alert-danger-bg: oklch(0.952 0.021 17.5);         /* #fdeaea */
+  --alert-warning: oklch(0.555 0.146 49.0);           /* #b45309 */
+  --alert-warning-foreground: oklch(0.555 0.146 49.0);
+  --alert-warning-bg: oklch(0.963 0.025 75.3);        /* #fdf1e1 */
+  --alert-info: oklch(0.467 0.098 251.9);             /* #2c5c8f */
+  --alert-info-foreground: oklch(0.467 0.098 251.9);
+  --alert-info-bg: oklch(0.962 0.009 247.9);          /* #eef3f8 */
 }
 
-/* Dark mode */
+/* ============================================
+ * DARK MODE
+ *
+ * Derived from the evidence scope, so a dark UI and a dark artifact
+ * panel are the same register. askui.com itself has no dark mode.
+ * Activate by adding class="dark" to <html>
+ * ============================================ */
+
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
+  --background: oklch(0.186 0.002 106.6);     /* #131312 */
+  --foreground: oklch(0.878 0.004 106.5);     /* #d7d7d4 */
 
-  --card: oklch(0.145 0 0);
-  --card-foreground: oklch(0.985 0 0);
+  --card: oklch(0.217 0.002 106.6);           /* #1a1a19 */
+  --card-foreground: oklch(0.878 0.004 106.5);
+  --popover: oklch(0.217 0.002 106.6);
+  --popover-foreground: oklch(0.878 0.004 106.5);
 
-  --popover: oklch(0.145 0 0);
-  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.800 0.182 151.7);        /* #4ade80 */
+  --primary-hover: oklch(0.871 0.136 154.4);  /* #86efac */
+  --primary-foreground: oklch(0.186 0.002 106.6);
 
-  --primary: oklch(0.65 0.20 150);
-  --primary-foreground: oklch(0.1 0 0);
+  --secondary: oklch(0.217 0.002 106.6);
+  --secondary-foreground: oklch(0.878 0.004 106.5);
+  --muted: oklch(0.217 0.002 106.6);
+  --muted-foreground: oklch(0.615 0.009 106.7); /* #85857f */
+  --body-foreground: oklch(0.769 0.006 106.5);  /* #b4b4b0 */
+  --accent: oklch(0.217 0.002 106.6);
+  --accent-foreground: oklch(0.878 0.004 106.5);
 
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.711 0.166 22.2);     /* #f87171 */
+  --destructive-foreground: oklch(0.186 0.002 106.6);
 
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
+  --border: oklch(0.284 0.004 106.6);         /* #2a2a28 */
+  --border-subtle: oklch(0.242 0.003 17.4);   /* #211f1f */
+  --input: oklch(0.284 0.004 106.6);
+  --ring: oklch(0.878 0.004 106.5);
 
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --scope: oklch(0.186 0.002 106.6);
+  --scope-2: oklch(0.217 0.002 106.6);
+  --scope-line: oklch(0.284 0.004 106.6);
+  --scope-foreground: oklch(0.878 0.004 106.5);
+  --scope-muted: oklch(0.615 0.009 106.7);
 
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.985 0 0);
+  --chart-1: oklch(0.800 0.182 151.7);
+  --chart-2: oklch(0.769 0.006 106.5);
+  --chart-3: oklch(0.615 0.009 106.7);
+  --chart-4: oklch(0.523 0.008 106.7);
+  --chart-5: oklch(0.871 0.136 154.4);
 
-  --border: oklch(0.269 0 0);
-  --input: oklch(0.269 0 0);
-  --ring: oklch(0.65 0.20 150);
+  --sidebar: oklch(0.217 0.002 106.6);
+  --sidebar-foreground: oklch(0.878 0.004 106.5);
+  --sidebar-primary: oklch(0.800 0.182 151.7);
+  --sidebar-primary-foreground: oklch(0.186 0.002 106.6);
+  --sidebar-accent: oklch(0.284 0.004 106.6);
+  --sidebar-accent-foreground: oklch(0.878 0.004 106.5);
+  --sidebar-border: oklch(0.284 0.004 106.6);
+  --sidebar-ring: oklch(0.878 0.004 106.5);
 
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.65 0.20 150);
-  --sidebar-primary-foreground: oklch(0.1 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.269 0 0);
-  --sidebar-ring: oklch(0.65 0.20 150);
-
-  --alert-success: oklch(0.60 0.18 142);
-  --alert-success-foreground: oklch(0.90 0.06 142);
-  --alert-success-bg: oklch(0.18 0.008 142);
-  --alert-info: oklch(0.55 0.18 255);
-  --alert-info-foreground: oklch(0.90 0.05 255);
-  --alert-info-bg: oklch(0.18 0.008 255);
-  --alert-warning: oklch(0.65 0.16 55);
-  --alert-warning-foreground: oklch(0.92 0.06 55);
-  --alert-warning-bg: oklch(0.19 0.008 55);
-  --alert-danger: oklch(0.55 0.20 27);
-  --alert-danger-foreground: oklch(0.90 0.06 27);
-  --alert-danger-bg: oklch(0.18 0.008 27);
-
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
+  --alert-success: oklch(0.800 0.182 151.7);          /* #4ade80 */
+  --alert-success-foreground: oklch(0.800 0.182 151.7);
+  --alert-success-bg: oklch(0.248 0.026 155.8);       /* #17251c */
+  --alert-danger: oklch(0.711 0.166 22.2);            /* #f87171 */
+  --alert-danger-foreground: oklch(0.711 0.166 22.2);
+  --alert-danger-bg: oklch(0.240 0.027 19.3);         /* #2b1a1a */
+  --alert-warning: oklch(0.837 0.164 84.4);           /* #fbbf24 */
+  --alert-warning-foreground: oklch(0.837 0.164 84.4);
+  --alert-warning-bg: oklch(0.254 0.028 78.0);        /* #2a2113 */
+  --alert-info: oklch(0.828 0.101 230.3);             /* #7dd3fc */
+  --alert-info-foreground: oklch(0.828 0.101 230.3);
+  --alert-info-bg: oklch(0.251 0.024 234.1);          /* #16242c */
 }
 ```
 

@@ -2,11 +2,15 @@
  * AskUI Corporate Identity - CSS Variables
  * https://askui.com
  *
+ * These tokens are taken from askui.com, which is the reference
+ * implementation of the identity. If the site and this file disagree,
+ * the site is right and this file is stale.
+ *
  * Usage:
  *   @import url('colors.css');
  *
  *   .my-element {
- *     background: var(--primary);
+ *     background: var(--background);
  *     color: var(--foreground);
  *   }
  *
@@ -15,286 +19,477 @@
  * See BLAZOR.md for the full integration guide.
  */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
   /* ============================================
-   * COLORS (Hex + OKLCH equivalents)
+   * COLORS
+   *
+   * The ramp is neutral, keyed to the near-black used for evidence
+   * panels. It is deliberately not a blue-tinted grey: photography
+   * carries the warmth, the interface stays out of the way.
+   *
+   * Contrast is measured against --background (#fafafa). Every value
+   * used for text clears WCAG AA at the size it is used.
    * ============================================ */
 
-  /* Primary - Main brand color (Green) */
-  --primary: #16a34a;             /* oklch(0.62 0.19 150) */
-  --primary-hover: #15803d;
+  /* Primary - one green, used for actions AND for a pass verdict */
+  --primary: #15803d;             /* 4.8:1 on background, 5.0:1 under white */
+  --primary-hover: #116a33;       /* 6.4:1 on background, 6.7:1 under white */
   --primary-foreground: #ffffff;
+  --primary-soft: #eef5f0;        /* large tinted panels */
+  --primary-line: #d3e5da;        /* borders on tinted panels */
 
-  /* Logo Purple - Used only for the logo */
-  --logo-purple: #282650;
-
-  /* Foreground - Text and headings */
-  --foreground: #09090b;          /* oklch(0.15 0 0) */
-
-  /* Muted - Secondary text and descriptions */
-  --muted: #71717a;               /* oklch(0.55 0 0) */
-  --muted-bg: #f4f4f5;            /* oklch(0.97 0 0) */
+  /* Foreground - text ramp */
+  --foreground: #151514;          /* 17.5:1 - headlines, primary text */
+  --body: #3e3f3e;                /* 10.1:1 - body copy, descriptions */
+  --muted: #6f706f;               /*  4.8:1 - captions, metadata */
+  --faint: #9c9d9b;               /*  2.6:1 - NON-TEXT ONLY, see note */
 
   /* Backgrounds */
-  --background: #ffffff;           /* oklch(0.99 0 0) */
-  --card: #ffffff;                 /* oklch(1 0 0) */
-  --accent: #f4f4f5;              /* oklch(0.97 0 0) */
+  --background: #fafafa;          /* page. Not pure white */
+  --card: #fafafa;
+  --raised: #f1f1f0;              /* bands, cards, hover fills */
+  --muted-bg: #f1f1f0;            /* alias of --raised */
 
-  /* Borders */
-  --border: #e4e4e7;              /* oklch(0.92 0 0) */
-  --ring: #16a34a;                /* oklch(0.62 0.19 150) */
+  /* Borders - hairlines, never heavy */
+  --border: #e6e6e4;
+  --border-subtle: #efefee;
+  --ring: #151514;                /* focus ring is ink, not green */
 
-  /* Status Colors */
-  --success: #22c55e;
-  --success-bg: #f0fdf4;
-  --destructive: #dc2626;         /* oklch(0.577 0.245 27.325) */
-  --destructive-bg: #fef2f2;
-  --warning: #f59e0b;
-  --warning-bg: #fffbeb;
-  --info: #3b82f6;
-  --info-bg: #eff6ff;
+  /* Status
+   *
+   * There is one green. A pass is the same hue as an action, so a
+   * verdict is NEVER carried by colour alone: PASSED / FAILED / WARN
+   * are always written out next to the mark. */
+  --success: #15803d;             /* 4.8:1 on background */
+  --success-bg: #edf4ed;
+  --destructive: #dc2626;         /* 4.6:1 on background, 4.2:1 on its own bg */
+  --destructive-bg: #fdeaea;
+  --warning: #b45309;             /* 4.8:1 on background */
+  --warning-bg: #fdf1e1;
+  /* --info has no use on askui.com. It is kept for product surfaces
+     that need a neutral informational state. */
+  --info: #2c5c8f;
+  --info-bg: #eef3f8;
+
+  /* Logo */
+  --logo-ink: #14181d;            /* the mark on light backgrounds */
+  --logo-purple: #282650;         /* legacy mark, see CORPORATE_IDENTITY.md */
+
+  /* ============================================
+   * EVIDENCE SCOPE
+   *
+   * Dark panels mean one thing: the content is a real run artifact -
+   * a log, a report, a terminal. Dark is not decoration and not a
+   * theme. If the content is not evidence, it is not dark.
+   * ============================================ */
+
+  --scope: #131312;
+  --scope-2: #1a1a19;
+  --scope-line: #2a2a28;
+  --scope-text: #d7d7d4;          /* 12.9:1 on --scope */
+  --scope-muted: #85857f;         /*  5.0:1 on --scope */
+  --scope-ok: #4ade80;
+  --scope-warn: #fbbf24;
+  --scope-bad: #f87171;
+
+  /* ============================================
+   * RUN SURFACES
+   *
+   * Lab graph paper: the ruled field is the measurement rule of a
+   * plotted run. Use it under evidence, not as a page texture.
+   * ============================================ */
+
+  --term: #f7f8fa;
+  --term-2: #eef1f5;
+  --term-line: #dfe3ea;
+  --term-rule: rgba(21, 30, 45, 0.055);
+  --term-text: #333a44;
+  --term-muted: #79818e;
 
   /* ============================================
    * TYPOGRAPHY
+   *
+   * Three families, each with a job:
+   *   sans  - everything by default
+   *   serif - statement headlines only, never body copy
+   *   mono  - machine facts: indices, IDs, verdicts, eyebrows
    * ============================================ */
 
-  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Source Serif 4', 'Iowan Old Style', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Font Sizes */
-  --font-display: 60px;
-  --font-h1: 48px;
-  --font-h2: 36px;
-  --font-h3: 24px;
-  --font-h4: 18px;
+  /* Font sizes - headlines are fluid, so they hold from 360px to 1320px */
+  --font-h1: clamp(38px, 5vw, 60px);
+  --font-h2: clamp(26px, 3vw, 35px);
+  --font-h3: 17px;
+  --font-lead: clamp(16px, 1.3vw, 18px);
   --font-body: 16px;
-  --font-small: 14px;
-  --font-caption: 12px;
+  --font-small: 13.5px;
+  --font-mono-size: 12px;
+  --font-eyebrow: 11.5px;
 
-  /* Font Weights */
+  /* Font weights - 600 is the ceiling. Nothing on the site is 700 */
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
-  --weight-bold: 700;
 
-  /* Line Heights */
-  --leading-tight: 1.1;
-  --leading-normal: 1.5;
-  --leading-relaxed: 1.625;
+  /* Line heights */
+  --leading-h1: 1.04;
+  --leading-h2: 1.12;
+  --leading-body: 1.65;
+  --leading-lead: 1.6;
+
+  /* Letter spacing - headlines tighten, eyebrows open up */
+  --tracking-h1: -0.025em;
+  --tracking-h2: -0.02em;
+  --tracking-h3: -0.01em;
+  --tracking-eyebrow: 0.14em;
 
   /* ============================================
    * SPACING & LAYOUT
    * ============================================ */
 
-  --radius: 8px;
+  --container: 1320px;
+  --container-pad: 28px;
+  --section: 76px;
+  --section-tight: 52px;
+
+  --radius: 6px;                  /* buttons, panels */
   --radius-sm: 4px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
+  --radius-lg: 10px;
   --radius-full: 9999px;
 
-  /* Shadows */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
-  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05);
+  /* Shadows are used sparingly. Structure comes from hairlines and
+     background steps, not from elevation. */
+  --shadow-sm: 0 1px 2px rgba(21, 21, 20, 0.05);
+  --shadow: 0 6px 14px rgba(21, 21, 20, 0.08);
 }
 
 /* ============================================
- * DARK MODE
+ * DARK
+ *
+ * Derived from the evidence scope above, so a dark UI and a dark
+ * artifact panel are the same register. askui.com itself has no dark
+ * mode; this exists for the desktop products.
  * ============================================ */
 
 .dark {
-  --primary: #22c55e;
-  --primary-hover: #16a34a;
-  --primary-foreground: #09090b;
+  --primary: #4ade80;
+  --primary-hover: #86efac;
+  --primary-foreground: #131312;
+  --primary-soft: #17251c;
+  --primary-line: #23402d;
 
-  --foreground: #fafafa;
+  --foreground: #d7d7d4;
+  --body: #b4b4b0;
+  --muted: #85857f;
+  --faint: #6a6a65;
 
-  --muted: #a1a1aa;
-  --muted-bg: #27272a;
+  --background: #131312;
+  --card: #1a1a19;
+  --raised: #1a1a19;
+  --muted-bg: #1a1a19;
 
-  --background: #09090b;
-  --card: #09090b;
-  --accent: #27272a;
+  --border: #2a2a28;
+  --border-subtle: #211f1f;
+  --ring: #d7d7d4;
 
-  --border: #27272a;
-  --ring: #22c55e;
+  --success: #4ade80;
+  --success-bg: #17251c;
+  --destructive: #f87171;
+  --destructive-bg: #2b1a1a;
+  --warning: #fbbf24;
+  --warning-bg: #2a2113;
+  --info: #7dd3fc;
+  --info-bg: #16242c;
 
-  --success: #22c55e;
-  --success-bg: #052e16;
-  --destructive: #ef4444;
-  --destructive-bg: #450a0a;
-  --warning: #f59e0b;
-  --warning-bg: #422006;
-  --info: #3b82f6;
-  --info-bg: #172554;
+  --logo-ink: #fafafa;
 }
 
 /* ============================================
  * BASE STYLES
  * ============================================ */
 
-* {
+*, *::before, *::after {
   box-sizing: border-box;
 }
 
 body {
-  font-family: var(--font-family);
+  font-family: var(--font-sans);
   font-size: var(--font-body);
-  line-height: var(--leading-normal);
+  line-height: var(--leading-body);
   color: var(--foreground);
   background: var(--background);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Focus reads as deliberately engineered, not as a browser default. */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
 /* ============================================
  * TYPOGRAPHY CLASSES
  * ============================================ */
 
-.display {
-  font-size: var(--font-display);
-  font-weight: var(--weight-bold);
-  line-height: var(--leading-tight);
-  letter-spacing: -0.02em;
-}
-
 .h1 {
   font-size: var(--font-h1);
-  font-weight: var(--weight-bold);
-  line-height: var(--leading-tight);
-  letter-spacing: -0.02em;
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-h1);
+  letter-spacing: var(--tracking-h1);
+  max-width: 16em;
 }
 
 .h2 {
   font-size: var(--font-h2);
   font-weight: var(--weight-semibold);
-  line-height: var(--leading-tight);
+  line-height: var(--leading-h2);
+  letter-spacing: var(--tracking-h2);
+  max-width: 22em;
 }
 
 .h3 {
   font-size: var(--font-h3);
   font-weight: var(--weight-semibold);
-  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-h3);
 }
 
-.h4 {
-  font-size: var(--font-h4);
-  font-weight: var(--weight-semibold);
+/* Reserved for statement headlines. Never body copy, never a label. */
+.serif {
+  font-family: var(--font-serif);
+  font-weight: var(--weight-regular);
+  letter-spacing: -0.015em;
+}
+
+.lead {
+  color: var(--body);
+  font-size: var(--font-lead);
+  line-height: var(--leading-lead);
+  max-width: 40em;
 }
 
 .body {
+  color: var(--body);
   font-size: var(--font-body);
-  font-weight: var(--weight-regular);
+  line-height: var(--leading-body);
 }
 
 .small {
-  font-size: var(--font-small);
-  font-weight: var(--weight-regular);
-}
-
-.caption {
-  font-size: var(--font-caption);
-  font-weight: var(--weight-medium);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.muted {
   color: var(--muted);
+  font-size: var(--font-small);
+  line-height: 1.6;
 }
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--font-mono-size);
+  letter-spacing: 0.01em;
+}
+
+/* Section kicker. The green tick is the only colour a text-only
+   section carries; the words themselves stay grey. */
+.eyebrow {
+  align-items: center;
+  color: var(--muted);
+  display: flex;
+  font-family: var(--font-mono);
+  font-size: var(--font-eyebrow);
+  font-weight: var(--weight-medium);
+  gap: 10px;
+  letter-spacing: var(--tracking-eyebrow);
+  margin: 0 0 20px;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  background: var(--primary);
+  border-radius: 1px;
+  content: "";
+  flex: none;
+  height: 2px;
+  width: 14px;
+}
+
+.muted { color: var(--muted); }
 
 /* ============================================
- * BUTTON CLASSES
+ * BUTTONS
+ *
+ * 6px radius, medium weight, one-pixel border so solid and outline
+ * buttons sit on the same optical baseline.
  * ============================================ */
 
 .btn {
-  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px 24px;
-  font-family: var(--font-family);
-  font-size: var(--font-body);
-  font-weight: var(--weight-medium);
   border-radius: var(--radius);
-  border: none;
   cursor: pointer;
-  transition: all 0.2s ease;
+  display: inline-flex;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: var(--weight-medium);
+  gap: 8px;
+  padding: 11px 20px;
   text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  white-space: nowrap;
 }
 
 .btn-primary {
   background: var(--primary);
+  border: 1px solid var(--primary);
   color: var(--primary-foreground);
 }
 
 .btn-primary:hover {
   background: var(--primary-hover);
+  border-color: var(--primary-hover);
+  color: var(--primary-foreground);
+  transform: translateY(-1px);
 }
 
-.btn-secondary {
-  background: var(--foreground);
-  color: var(--background);
-}
-
-.btn-secondary:hover {
-  background: #27272a;
-}
-
-.btn-outline {
+.btn-ghost {
   background: transparent;
-  color: var(--foreground);
   border: 1px solid var(--border);
+  color: var(--foreground);
 }
 
-.btn-outline:hover {
-  background: var(--muted-bg);
+.btn-ghost:hover {
+  background: var(--raised);
+  border-color: var(--muted);
+  transform: translateY(-1px);
+}
+
+.btn-sm { font-size: 13px; padding: 8px 15px; }
+.btn-lg { font-size: 15px; padding: 13px 24px; }
+
+.link {
+  align-items: center;
+  color: var(--foreground);
+  display: inline-flex;
+  font-size: 14px;
+  font-weight: var(--weight-medium);
+  gap: 6px;
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 /* ============================================
- * BADGE CLASSES
+ * VERDICT MARKER
+ *
+ * Square, mono, quiet. The word is part of the component: a mark
+ * without its word is not a verdict.
  * ============================================ */
 
-.badge {
-  display: inline-flex;
+.verdict {
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  font-size: var(--font-small);
-  font-weight: var(--weight-medium);
-  border-radius: var(--radius-full);
-}
-
-.badge-primary {
-  background: var(--success-bg);
-  color: var(--primary);
-}
-
-.badge-secondary {
-  background: var(--muted-bg);
-  color: var(--muted);
-}
-
-.badge-success {
   background: var(--success-bg);
   color: var(--success);
+  display: inline-flex;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: var(--weight-medium);
+  gap: 6px;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
 }
 
+.verdict-fail { background: var(--destructive-bg); color: var(--destructive); }
+.verdict-warn { background: var(--warning-bg); color: var(--warning); }
+
 /* ============================================
- * CARD CLASSES
+ * SURFACES
  * ============================================ */
 
 .card {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 24px;
+  padding: 24px 22px;
 }
 
-.card-hover:hover {
-  box-shadow: var(--shadow-md);
-  border-color: var(--primary);
+/* Hairline grid: cells are separated by the background showing through
+   a 1px gap, so the rule is shared and never doubles up. */
+.grid {
+  background: var(--border);
+  border: 1px solid var(--border);
+  display: grid;
+  gap: 1px;
 }
 
+.grid > * { background: var(--card); padding: 24px 22px; }
+.grid.two   { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid.four  { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+@media (max-width: 900px) {
+  .grid.three, .grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .grid.two, .grid.three, .grid.four { grid-template-columns: 1fr; }
+}
+
+/* Evidence panel. Use only for real run artifacts. */
+.scope {
+  background: var(--scope);
+  border: 1px solid var(--scope-line);
+  color: var(--scope-text);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.75;
+  overflow: hidden;
+}
+
+.scope-bar {
+  align-items: center;
+  background: var(--scope-2);
+  border-bottom: 1px solid var(--scope-line);
+  color: var(--scope-muted);
+  display: flex;
+  font-size: 11px;
+  gap: 10px;
+  justify-content: space-between;
+  letter-spacing: 0.08em;
+  padding: 9px 14px;
+  text-transform: uppercase;
+}
+
+.scope-body { overflow-x: auto; padding: 16px 14px; }
+.scope-body pre { margin: 0; white-space: pre; }
+.scope .dim  { color: var(--scope-muted); }
+.scope .ok   { color: var(--scope-ok); }
+.scope .warn { color: var(--scope-warn); }
+.scope .bad  { color: var(--scope-bad); }
+
+/* Ruled field. Belongs to the surface a run sits on, not to the run. */
+.ruled {
+  background-color: var(--term);
+  background-image:
+    linear-gradient(var(--term-rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--term-rule) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* ============================================
+ * LAYOUT
+ * ============================================ */
+
+.container {
+  margin: 0 auto;
+  max-width: var(--container);
+  padding: 0 var(--container-pad);
+  width: 100%;
+}
+
+.section { padding: var(--section) 0; }
+.section-tight { padding: var(--section-tight) 0; }
+.rule { border-top: 1px solid var(--border); }
+.band { background: var(--raised); }

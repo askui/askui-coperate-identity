@@ -1,5 +1,10 @@
 # AskUI Corporate Identity
 
+The reference implementation of this identity is **[askui.com](https://askui.com)**.
+Where this document and the site disagree, the site is right and this
+document is stale. Values below are read out of the site's shell, not
+designed here.
+
 ---
 
 ## Brand Essentials
@@ -13,153 +18,234 @@
 
 ---
 
+## The three rules
+
+Everything below is downstream of these. If a decision is not covered by
+the tables, decide with these.
+
+**1. One hue.** The green marks an action, and it marks a pass. Nothing
+else on the surface carries colour. Because the accent and the verdict
+share a hue, **a verdict never relies on colour alone** — PASSED, FAILED
+and WARN are always written out next to the mark.
+
+**2. Dark means evidence.** A dark panel says the content is a real run
+artifact: a log, a report, a terminal. Dark is not a theme and not a
+mood. If the content is not evidence, it is not dark.
+
+**3. Show, don't explain.** A section is a visual with a one-line caption
+and a link to the detail. Prose is the last resort, not the first.
+
+---
+
 ## Color System
 
-### Primary Palette
+The ramp is neutral and keyed to the near-black used for evidence
+panels. It is deliberately **not** a blue-tinted grey and **not** a warm
+bone tint: photography carries the warmth, the interface stays out of
+the way.
 
-| Role | Hex | OKLCH | Usage |
-|------|-----|-------|-------|
-| **Primary** | `#16a34a` | `oklch(0.62 0.19 150)` | CTAs, buttons, links, accents |
-| **Foreground** | `#09090b` | `oklch(0.15 0 0)` | Headlines, primary text |
-| **Muted Foreground** | `#71717a` | `oklch(0.55 0 0)` | Secondary text, captions |
-| **Background** | `#ffffff` | `oklch(0.99 0 0)` | Page background |
-| **Muted Background** | `#f4f4f5` | `oklch(0.97 0 0)` | Cards, sections |
-| **Border** | `#e4e4e7` | `oklch(0.92 0 0)` | Dividers, card borders |
+### Core palette
 
-### Extended Palette
+| Role | Hex | On background | Usage |
+|------|-----|---------------|-------|
+| **Primary** | `#15803d` | 4.8:1 | Actions, links, pass verdicts |
+| **Primary hover** | `#116a33` | 6.4:1 | Hover and active |
+| **Primary soft** | `#eef5f0` | — | Large tinted panels |
+| **Primary line** | `#d3e5da` | — | Borders on tinted panels |
+| **Foreground** | `#151514` | 17.5:1 | Headlines, primary text |
+| **Body** | `#3e3f3e` | 10.1:1 | Body copy, descriptions |
+| **Muted** | `#6f706f` | 4.8:1 | Captions, metadata |
+| **Faint** | `#9c9d9b` | 2.6:1 | **Non-text only** — see below |
+| **Background** | `#fafafa` | — | Page. Not pure white |
+| **Raised** | `#f1f1f0` | — | Bands, cards, hover fills |
+| **Border** | `#e6e6e4` | — | Hairlines |
+| **Border subtle** | `#efefee` | — | Interior dividers |
 
-| Role | Hex | OKLCH | Usage |
-|------|-----|-------|-------|
-| **Logo Purple** | `#282650` | — | Logo mark, brand identity |
-| **Success** | `#22c55e` | `oklch(0.55 0.20 142)` | Checkmarks, positive states |
-| **Destructive** | `#dc2626` | `oklch(0.577 0.245 27.325)` | Errors, warnings |
-| **Info** | `#3b82f6` | `oklch(0.50 0.20 255)` | Informational messages |
-| **Warning** | `#f59e0b` | `oklch(0.68 0.18 55)` | Caution states |
+> **`--faint` is not a text colour.** At 2.6:1 it is below WCAG AA at
+> every size. Use it for rules, disabled marks and decorative ticks. The
+> lightest grey that carries text is `--muted`.
 
-### Dark Mode Palette
+> **`--muted` on `--raised` is 4.4:1**, just under AA. On a raised
+> surface, step text up to `--body`.
 
-| Role | Hex | OKLCH |
-|------|-----|-------|
-| **Primary** | `#22c55e` | `oklch(0.65 0.20 150)` |
-| **Foreground** | `#fafafa` | `oklch(0.985 0 0)` |
-| **Background** | `#09090b` | `oklch(0.145 0 0)` |
-| **Muted Foreground** | `#a1a1aa` | `oklch(0.708 0 0)` |
-| **Muted Background** | `#27272a` | `oklch(0.269 0 0)` |
-| **Border** | `#27272a` | `oklch(0.269 0 0)` |
+### Status
 
-Dark mode is activated via the `.dark` CSS class on the root element. See `assets/colors.css` (hex) or `assets/theme-blazor.css` (OKLCH) for the full variable set.
+There is one green, so success and primary are the same value.
 
-### Text Hierarchy
+| Role | Hex | Background | Contrast |
+|------|-----|------------|----------|
+| **Success / pass** | `#15803d` | `#edf4ed` | 4.5:1 |
+| **Destructive / fail** | `#dc2626` | `#fdeaea` | 4.2:1 |
+| **Warning** | `#b45309` | `#fdf1e1` | 4.5:1 |
+| **Info** | `#2c5c8f` | `#eef3f8` | — |
 
-| Level | Hex | Opacity | Usage |
-|-------|-----|---------|-------|
-| Primary | `#09090b` | 100% | Headlines, body text |
-| Secondary | `#52525b` | 100% | Descriptions, metadata |
-| Tertiary | `#71717a` | 100% | Captions, placeholders |
-| Disabled | `#a1a1aa` | 100% | Inactive elements |
+`--info` has no use on askui.com and exists for product surfaces only.
+
+### Evidence scope
+
+The dark register. Only for real run artifacts.
+
+| Role | Hex | On `--scope` |
+|------|-----|--------------|
+| **Scope** | `#131312` | — |
+| **Scope raised** | `#1a1a19` | — |
+| **Scope line** | `#2a2a28` | — |
+| **Scope text** | `#d7d7d4` | 12.9:1 |
+| **Scope muted** | `#85857f` | 5.0:1 |
+| **OK** | `#4ade80` | 10.7:1 |
+| **Warn** | `#fbbf24` | 11.1:1 |
+| **Bad** | `#f87171` | 6.7:1 |
+
+### Run surfaces
+
+Lab graph paper. The ruled field is the measurement rule of a plotted
+run, so it goes *under* evidence and is never a page texture.
+
+| Role | Hex |
+|------|-----|
+| **Term** | `#f7f8fa` |
+| **Term raised** | `#eef1f5` |
+| **Term line** | `#dfe3ea` |
+| **Term rule** | `rgba(21, 30, 45, 0.055)` at 22px |
+| **Term text** | `#333a44` |
+| **Term muted** | `#79818e` |
+
+### Dark
+
+askui.com has **no dark mode**. The `.dark` block in `assets/colors.css`
+is derived from the evidence scope so the desktop products read as the
+same family. Activate with the `.dark` class on the root element.
 
 ---
 
 ## Typography
 
-### Font Family
+Three families, each with a job.
 
-```css
-font-family: Inter, -apple-system, "system-ui", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-```
+| Family | Role |
+|--------|------|
+| **Inter** | Everything by default |
+| **Source Serif 4** | Statement headlines only. Never body copy, never a label |
+| **JetBrains Mono** | Machine facts: indices, IDs, verdicts, eyebrows |
 
-### Type Scale
+### Type scale
 
-| Element | Size | Weight | Line Height |
-|---------|------|--------|-------------|
-| Display | 60px | 700 | 1.1 |
-| H1 | 48px | 700 | 1.2 |
-| H2 | 36px | 600 | 1.3 |
-| H3 | 24px | 600 | 1.4 |
-| H4 | 18px | 600 | 1.5 |
-| Body | 16px | 400 | 1.6 |
-| Small | 14px | 400 | 1.5 |
-| Caption | 12px | 500 | 1.4 |
+Headlines are fluid so they hold from 360px to 1320px without a
+breakpoint.
 
-### Font Weights
+| Element | Size | Weight | Line height | Tracking |
+|---------|------|--------|-------------|----------|
+| H1 | `clamp(38px, 5vw, 60px)` | 600 | 1.04 | -0.025em |
+| H2 | `clamp(26px, 3vw, 35px)` | 600 | 1.12 | -0.02em |
+| H3 | 17px | 600 | — | -0.01em |
+| Lead | `clamp(16px, 1.3vw, 18px)` | 400 | 1.6 | — |
+| Body | 16px | 400 | 1.65 | — |
+| Small | 13.5px | 400 | 1.6 | — |
+| Mono | 12px | 400 | — | 0.01em |
+| Eyebrow | 11.5px | 500 | — | 0.14em, uppercase |
 
-| Weight | Name | Usage |
-|--------|------|-------|
-| 400 | Regular | Body text |
-| 500 | Medium | Labels, captions |
-| 600 | Semi-Bold | Subheadings |
-| 700 | Bold | Headlines, CTAs |
+**600 is the weight ceiling.** Nothing on the site is 700. Headlines get
+their authority from size and tracking, not from weight.
+
+Headlines carry a `max-width` in `em` (16em on H1, 22em on H2) so the
+measure stays readable no matter how wide the viewport gets.
+
+### The eyebrow
+
+The section kicker is mono, uppercase, wide-tracked, and prefixed with a
+14×2px green tick. On a text-only section that tick is the only colour
+on screen — the words themselves stay grey. Suppress the tick where it
+would fight a photograph or a tinted panel.
 
 ---
 
 ## Logo
 
-### Mark
+The mark is a set of connected nodes: intelligent automation.
 
-The AskUI logo consists of a geometric mark (icon) and wordmark. The mark represents connected nodes symbolizing intelligent automation.
+### Colour
 
-**Primary Color:** `#282650` (Logo Purple)
+| Context | Value | File |
+|---------|-------|------|
+| Light backgrounds | `#14181d` (ink) | `assets/logo-dark.svg` |
+| Dark backgrounds | `#ffffff` | `assets/logo-light.svg` |
+| Legacy / print | `#282650` (purple) | `assets/askui-logo-primary.svg` |
 
-### SVG Logo Mark
+**askui.com sets the mark in ink `#14181d`, not purple.** The site is
+monochrome by rule — the only hue on any page is the green — and a
+purple mark would be the single exception. The purple asset is retained
+for material that predates this, and for print.
 
-```svg
-<svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path fill-rule="evenodd" clip-rule="evenodd" 
-    d="M140.862 70.482C140.862 109.231 109.45 140.643 70.702 140.643C31.953 140.643 0.541 109.231 0.541 70.482C0.541 31.733 31.953 0.321 70.702 0.321C109.45 0.321 140.862 31.733 140.862 70.482ZM80.975 26.991C77.985 24.001 73.93 22.321 69.701 22.321C65.473 22.321 61.418 24.001 58.428 26.991C55.438 29.981 53.758 34.037 53.758 38.265V54.209H37.814C33.586 54.209 29.53 55.889 26.54 58.879C23.55 61.869 21.871 65.924 21.871 70.153C21.871 74.381 23.55 78.436 26.54 81.426C29.53 84.416 33.586 86.096 37.814 86.096C42.043 86.096 46.098 84.416 49.088 81.426C52.078 78.436 53.758 74.381 53.758 70.153V54.209H85.645V86.096H69.701C66.548 86.096 63.465 87.032 60.843 88.783C58.222 90.535 56.178 93.025 54.972 95.939C53.765 98.852 53.449 102.057 54.065 105.15C54.68 108.243 56.198 111.083 58.428 113.313C60.657 115.543 63.498 117.061 66.591 117.676C69.684 118.292 72.889 117.976 75.802 116.769C78.716 115.563 81.206 113.519 82.958 110.897C84.709 108.276 85.645 105.193 85.645 102.04V86.096C103.256 86.096 117.533 71.82 117.533 54.209H85.645V38.265C85.645 34.036 83.965 29.981 80.975 26.991Z" 
-    fill="#282650"/>
-</svg>
-```
+### Sizing
 
-### Logo Sizing
+| Context | Size |
+|---------|------|
+| Hero | 64px |
+| Header | 32px |
+| Footer | 24px |
+| Favicon | 16px |
 
-| Context | Size | Use Case |
-|---------|------|----------|
-| Hero | 64px | Landing page hero |
-| Header | 32px | Navigation bar |
-| Footer | 24px | Page footer |
-| Favicon | 16px | Browser tab |
+### Clear space
 
-### Clear Space
-
-Maintain minimum clear space equal to the height of the "k" in "AskUI" around the logo.
-
-### Logo on Backgrounds
-
-| Background | Logo Color |
-|------------|------------|
-| White/Light | `#282650` (Logo Purple) |
-| Dark | `#ffffff` (White) |
-| Image | Use version with best contrast |
+Minimum clear space equal to the height of the "k" in "AskUI".
 
 ---
 
-## Spacing
+## Layout
 
-### Base Unit
+| Token | Value |
+|-------|-------|
+| Container | 1320px |
+| Container padding | 28px |
+| Section | 76px vertical |
+| Section (tight) | 52px vertical |
+| Anchor offset | 84px (the header is sticky) |
 
-4px base unit (`0.25rem`)
+Sections are separated by a **1px rule** or by a **background step** to
+`--raised` — not by whitespace alone, and not by shadows.
 
-### Scale
+### Hairline grids
+
+Cards in a row share their rules. The grid has a `1px` gap and a border
+in `--border`; the cells sit on `--card` and the background shows
+through the gap. Rules never double up, and the block reads as one
+ruled table rather than as floating cards.
+
+```css
+.grid { display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); }
+.grid > * { background: var(--card); padding: 24px 22px; }
+```
+
+### Spacing
+
+4px base unit.
+
+| Token | Value |
+|-------|-------|
+| xs | 4px |
+| sm | 8px |
+| md | 16px |
+| lg | 24px |
+| xl | 32px |
+| 2xl | 48px |
+| 3xl | 64px |
+
+### Border radius
 
 | Token | Value | Usage |
 |-------|-------|-------|
-| xs | 4px | Tight spacing |
-| sm | 8px | Component padding |
-| md | 16px | Default spacing |
-| lg | 24px | Section padding |
-| xl | 32px | Large gaps |
-| 2xl | 48px | Section margins |
-| 3xl | 64px | Page sections |
+| sm | 4px | Chips, small marks |
+| **default** | **6px** | **Buttons, panels** |
+| lg | 10px | Large cards, windows |
+| full | 9999px | Avatars only |
 
-### Border Radius
+Verdict markers are **square** — 0 radius. A pill reads as a badge; a
+square reads as a stamp.
 
-| Token | Value | Usage |
-|-------|-------|-------|
-| none | 0 | Sharp edges |
-| sm | 4px | Small elements |
-| md | 8px | Buttons, cards |
-| lg | 12px | Large cards |
-| full | 9999px | Pills, avatars |
+### Elevation
+
+Structure comes from hairlines and background steps. Shadows are used
+sparingly and never to separate a card from the page.
 
 ---
 
@@ -167,53 +253,136 @@ Maintain minimum clear space equal to the height of the "k" in "AskUI" around th
 
 ### Buttons
 
-**Primary (Green)**
+6px radius, weight 500, and a 1px border on every variant so solid and
+outline buttons share an optical baseline.
+
+**Primary**
 
 ```css
-background: #16a34a;
+background: #15803d;
+border: 1px solid #15803d;
 color: #ffffff;
 border-radius: 6px;
-font-weight: 600;
-padding: 10px 20px;
+font-size: 14px;
+font-weight: 500;
+padding: 11px 20px;
+/* hover: background #116a33, translateY(-1px) */
 ```
 
-**Secondary (Dark)**
-
-```css
-background: #09090b;
-color: #ffffff;
-border-radius: 6px;
-font-weight: 600;
-padding: 10px 20px;
-```
-
-**Outline**
+**Ghost**
 
 ```css
 background: transparent;
-color: #09090b;
-border: 1px solid #e4e4e7;
+border: 1px solid #e6e6e4;
+color: #151514;
 border-radius: 6px;
-font-weight: 600;
-padding: 10px 20px;
+font-size: 14px;
+font-weight: 500;
+padding: 11px 20px;
+/* hover: background #f1f1f0, border-color #6f706f, translateY(-1px) */
 ```
+
+| Size | Font | Padding |
+|------|------|---------|
+| sm | 13px | 8px 15px |
+| default | 14px | 11px 20px |
+| lg | 15px | 13px 24px |
+
+**Link**
+
+```css
+color: #151514;
+font-size: 14px;
+font-weight: 500;
+text-decoration: none;
+/* hover: color #116a33, underline, text-underline-offset 4px */
+```
+
+Note the link is **ink, not green**, until hover. Green link text inside
+a paragraph would break rule 1.
+
+### Verdict marker
+
+```css
+background: #edf4ed;
+color: #15803d;
+font-family: 'JetBrains Mono';
+font-size: 11px;
+font-weight: 500;
+letter-spacing: 0.06em;
+padding: 3px 8px;
+/* no border-radius */
+```
+
+The word is part of the component. `PASSED`, `FAILED`, `WARN` — a mark
+without its word is not a verdict.
 
 ### Cards
 
 ```css
-background: #ffffff;
-border: 1px solid #e4e4e7;
-border-radius: 8px;
-padding: 24px;
+background: #fafafa;
+border: 1px solid #e6e6e4;
+padding: 24px 22px;
 ```
 
-### Links
+No radius by default, no shadow. Prefer a hairline grid over a row of
+separate cards.
+
+### Evidence panel
 
 ```css
-color: #16a34a;
-text-decoration: none;
-font-weight: 500;
+background: #131312;
+border: 1px solid #2a2a28;
+color: #d7d7d4;
+font-family: 'JetBrains Mono';
+font-size: 12.5px;
+line-height: 1.75;
 ```
+
+With a title bar in `#1a1a19`, uppercase, `#85857f`, 11px, tracked
+0.08em.
+
+### Focus
+
+```css
+:focus-visible { outline: 2px solid #151514; outline-offset: 2px; }
+```
+
+The ring is **ink, not green** — green is reserved for actions and
+verdicts, and a focus ring is neither.
+
+---
+
+## Voice
+
+The register is an infrastructure vendor that publishes its numbers.
+
+- Every word earns its place.
+- No em-dashes. No exclamation marks.
+- Claims trace to a case study or they do not ship.
+- Sales is demo-led; downloads are offered, not gated.
+- Write the verdict, don't imply it.
+
+---
+
+## Accessibility
+
+The palette is checked by walking the running site: every route, every
+text node, computed foreground against its nearest opaque background,
+against the WCAG AA threshold for that node's size and weight.
+
+Two rules carry most of the weight:
+
+1. `--faint` is never text.
+2. On `--raised`, text steps up from `--muted` to `--body`.
+
+Green passes in both directions — `#15803d` is 4.8:1 as text on the
+background and 5.0:1 under white button type.
+
+> A previous revision of this document specified `#16a34a` as the
+> primary. That value is **3.3:1 both as green text and under white
+> button type**, so it failed AA in both roles it was assigned. It is
+> not part of the identity.
 
 ---
 
@@ -221,55 +390,40 @@ font-weight: 500;
 
 ### Hex (for HTML/CSS projects)
 
-See `assets/colors.css` — includes all color, typography, spacing, and shadow variables.
+See `assets/colors.css` — colours, typography, spacing, layout and the
+component classes above.
 
 ```css
 :root {
-  --primary: #16a34a;
+  --primary: #15803d;
+  --primary-hover: #116a33;
   --primary-foreground: #ffffff;
-  --foreground: #09090b;
-  --muted: #71717a;
-  --muted-bg: #f4f4f5;
-  --background: #ffffff;
-  --border: #e4e4e7;
-  --ring: #16a34a;
-  --radius: 8px;
+  --foreground: #151514;
+  --body: #3e3f3e;
+  --muted: #6f706f;
+  --background: #fafafa;
+  --raised: #f1f1f0;
+  --border: #e6e6e4;
+  --ring: #151514;
+  --radius: 6px;
 }
 ```
 
 ### OKLCH (for Blazor / BlazorBlueprint projects)
 
-See `assets/theme-blazor.css` — includes all design tokens in OKLCH color space with full dark mode support.
-
-```css
-:root {
-  --primary: oklch(0.62 0.19 150);
-  --primary-foreground: oklch(1 0 0);
-  --foreground: oklch(0.15 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.55 0 0);
-  --background: oklch(0.99 0 0);
-  --border: oklch(0.92 0 0);
-  --ring: oklch(0.62 0.19 150);
-  --radius: 0.5rem;
-}
-```
-
-See [`BLAZOR.md`](BLAZOR.md) for the full Blazor integration guide.
+See `assets/theme-blazor.css`. See [`BLAZOR.md`](BLAZOR.md) for the full
+integration guide.
 
 ---
 
 ## Trust Badges
 
-Standard enterprise credentials to display:
-
 ```
 ISO 27001 Certified · GDPR Compliant · On-Premise Available
 ```
 
-With icons:
 - ✓ ISO 27001 Certified
-- ✓ GDPR Compliant  
+- ✓ GDPR Compliant
 - ✓ On-Premise Available
 - ✓ BYOM Support (Bring Your Own Model)
 
@@ -301,7 +455,7 @@ With icons:
 
 | Element | Size | Weight |
 |---------|------|--------|
-| Hero Headline | 72-84px | 700 |
+| Hero Headline | 72-84px | 600 |
 | Slide Title | 48-56px | 600 |
 | Subheading | 28-32px | 400 |
 | Body | 20-24px | 400 |
@@ -319,34 +473,34 @@ With icons:
 
 ## Quick Reference
 
-### Hex Colors
-
 ```
-Primary Green:    #16a34a
-Foreground:       #09090b
-Muted Text:       #71717a
-Border:           #e4e4e7
-Background:       #ffffff
-Muted Background: #f4f4f5
-Logo Purple:      #282650
-Success:          #22c55e
+Primary Green:  #15803d
+Primary Hover:  #116a33
+Foreground:     #151514
+Body:           #3e3f3e
+Muted:          #6f706f
+Border:         #e6e6e4
+Background:     #fafafa
+Raised:         #f1f1f0
+Evidence:       #131312
+Logo Ink:       #14181d
 ```
-
-### TypeScript Constants
 
 ```typescript
 const colors = {
-  primary: '#16a34a',
-  foreground: '#09090b',
-  muted: '#71717a',
-  border: '#e4e4e7',
-  background: '#ffffff',
-  mutedBg: '#f4f4f5',
-  logo: '#282650',
-  success: '#22c55e',
+  primary: '#15803d',
+  primaryHover: '#116a33',
+  foreground: '#151514',
+  body: '#3e3f3e',
+  muted: '#6f706f',
+  border: '#e6e6e4',
+  background: '#fafafa',
+  raised: '#f1f1f0',
+  scope: '#131312',
+  logo: '#14181d',
 } as const;
 ```
 
 ---
 
-*Based on askui.com · Last updated: February 2026*
+*Synced from askui.com · Last updated: August 2026*
