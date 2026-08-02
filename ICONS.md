@@ -124,7 +124,7 @@ See [`BLAZOR.md`](BLAZOR.md) for the complete Blazor integration guide.
 
 ### With AskUI Colors
 ```css
-.icon-primary { color: #22C55E; }
+.icon-primary { color: #15803d; }
 .icon-muted { color: #6B7280; }
 .icon-dark { color: #111827; }
 ```

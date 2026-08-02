@@ -26,35 +26,75 @@ This repository contains the official corporate identity guidelines and UI compo
 
 **For AI-assisted development:** This repo is optimized for use with Cursor AI and Claude Code. Reference the component files directly when building interfaces, and let the AI help you apply the design system consistently.
 
+> **Source of truth:** [askui.com](https://askui.com) is the reference
+> implementation of this identity. These files are read out of the site.
+> If they disagree, the site is right and this repo is stale.
+
+## The three rules
+
+1. **One hue.** Green marks an action, and it marks a pass. Nothing else
+   carries colour. Because the accent and the verdict share a hue, a
+   verdict is never carried by colour alone — `PASSED`, `FAILED` and
+   `WARN` are always written out.
+2. **Dark means evidence.** A dark panel says the content is a real run
+   artifact: a log, a report, a terminal. If it is not evidence, it is
+   not dark.
+3. **Show, don't explain.** A visual with a one-line caption and a link
+   to the detail. Prose is the last resort.
+
 ## Quick Start
 
 ### Colors
 
 ```css
 :root {
-  --primary: #16a34a;        /* Primary Green */
-  --foreground: #09090b;     /* Text/Headings */
-  --muted: #71717a;          /* Secondary text */
-  --border: #e4e4e7;         /* Borders */
-  --background: #ffffff;     /* Background */
-  --logo-purple: #282650;    /* Logo color */
+  --primary: #15803d;        /* Green: actions AND pass verdicts */
+  --primary-hover: #116a33;
+  --foreground: #151514;     /* Headlines, primary text */
+  --body: #3e3f3e;           /* Body copy */
+  --muted: #6f706f;          /* Captions, metadata */
+  --background: #fafafa;     /* Page. Not pure white */
+  --raised: #f1f1f0;         /* Bands, cards, hover fills */
+  --border: #e6e6e4;         /* Hairlines */
+  --ring: #151514;           /* Focus ring is ink, not green */
+  --scope: #131312;          /* Evidence panels */
+  --logo-ink: #14181d;       /* The mark */
 }
 ```
 
+The ramp is neutral — deliberately not a blue-tinted grey and not a warm
+bone tint. Photography carries the warmth; the interface stays out of
+the way.
+
 ### Typography
 
-- **Font Family**: Inter
-- **Display**: 60px / 700 weight
-- **H1**: 48px / 700 weight  
-- **H2**: 36px / 600 weight
-- **Body**: 16px / 400 weight
+Three families, each with a job:
+
+- **Inter** — everything by default
+- **Source Serif 4** — statement headlines only, never body copy
+- **JetBrains Mono** — machine facts: indices, IDs, verdicts, eyebrows
+
+| Element | Size | Weight |
+|---------|------|--------|
+| H1 | `clamp(38px, 5vw, 60px)` | 600 |
+| H2 | `clamp(26px, 3vw, 35px)` | 600 |
+| H3 | 17px | 600 |
+| Body | 16px | 400 |
+| Eyebrow | 11.5px mono, 0.14em, uppercase | 500 |
+
+**600 is the weight ceiling.** Nothing is 700 — headlines get their
+authority from size and tracking.
 
 ### Logo
 
-| Context | File |
-|---------|------|
-| Light backgrounds | `assets/logo-dark.svg` |
-| Dark backgrounds | `assets/logo-light.svg` |
+| Context | Value | File |
+|---------|-------|------|
+| Light backgrounds | `#14181d` (ink) | `assets/logo-dark.svg` |
+| Dark backgrounds | `#ffffff` | `assets/logo-light.svg` |
+| Legacy / print | `#282650` (purple) | `assets/askui-logo-primary.svg` |
+
+The site sets the mark in **ink, not purple** — it is monochrome by
+rule, and a purple mark would be the only exception on any page.
 
 ## Repository Structure
 
@@ -139,7 +179,7 @@ For Blazor applications, use **BlazorBlueprint** components with the AskUI OKLCH
 </svg>
 
 <!-- With custom color -->
-<svg style="color: #16a34a;" ...>
+<svg style="color: #15803d;" ...>
 ```
 
 ## Usage
@@ -199,10 +239,10 @@ See [`BLAZOR.md`](BLAZOR.md) for the complete Blazor setup with BlazorBlueprint 
 
 ```html
 <button style="
-  background: #16a34a;
+  background: #15803d;
   color: white;
   padding: 12px 24px;
-  border-radius: 8px;
+  border-radius: 6px;
   font-weight: 500;
   border: none;
 ">
@@ -217,8 +257,8 @@ See [`BLAZOR.md`](BLAZOR.md) for the complete Blazor setup with BlazorBlueprint 
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #f0fdf4;
-  color: #16a34a;
+  background: #edf4ed;
+  color: #15803d;
   padding: 6px 12px;
   border-radius: 9999px;
   font-size: 14px;

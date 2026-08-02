@@ -2,6 +2,14 @@
 
 Ready-to-use UI components following the AskUI design system. Copy and paste these into your projects.
 
+These are read out of [askui.com](https://askui.com), which is the
+reference implementation. Three rules govern everything here, and they
+resolve most questions the snippets do not:
+
+1. **One hue.** Green marks an action and marks a pass. Nothing else carries colour.
+2. **Dark means evidence.** A dark panel says the content is a real run artifact.
+3. **Show, don't explain.** A visual with a one-line caption beats a paragraph.
+
 > **Blazor developers:** For Blazor-specific component examples using BlazorBlueprint + Tailwind CSS, see [`BLAZOR.md`](BLAZOR.md).
 
 ## Table of Contents
@@ -9,6 +17,9 @@ Ready-to-use UI components following the AskUI design system. Copy and paste the
 - [Setup](#setup)
 - [Buttons](#buttons)
 - [Badges](#badges)
+- [Verdicts](#verdicts)
+- [Sections](#sections)
+- [Evidence](#evidence)
 - [Cards](#cards)
 - [Forms](#forms)
 - [Navigation](#navigation)
@@ -36,20 +47,20 @@ Or import in your CSS:
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-  --primary: #16a34a;
-  --primary-hover: #15803d;
+  --primary: #15803d;
+  --primary-hover: #116a33;
   --primary-foreground: #ffffff;
-  --foreground: #09090b;
-  --muted: #71717a;
-  --muted-bg: #f4f4f5;
-  --border: #e4e4e7;
-  --background: #ffffff;
-  --success: #22c55e;
-  --success-bg: #f0fdf4;
+  --foreground: #151514;
+  --muted: #6f706f;
+  --muted-bg: #f1f1f0;
+  --border: #e6e6e4;
+  --background: #fafafa;
+  --success: #15803d;
+  --success-bg: #edf4ed;
   --destructive: #dc2626;
-  --destructive-bg: #fef2f2;
-  --radius: 8px;
-  --radius-lg: 12px;
+  --destructive-bg: #fdeaea;
+  --radius: 6px;
+  --radius-lg: 10px;
   --shadow: 0 1px 3px rgba(0,0,0,0.1);
 }
 
@@ -70,30 +81,37 @@ body {
 <button class="btn btn-primary">Book a Demo</button>
 ```
 
+Every variant carries a 1px border, including the solid ones, so solid
+and outline buttons sit on the same optical baseline and do not jump
+by a pixel when they sit side by side.
+
 ```css
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 12px 24px;
+  padding: 11px 20px;
   font-family: inherit;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 500;
-  border-radius: 8px;
-  border: none;
+  border-radius: 6px;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .btn-primary {
-  background: #16a34a;
-  color: white;
+  background: #15803d;
+  border: 1px solid #15803d;
+  color: #ffffff;
 }
 
 .btn-primary:hover {
-  background: #15803d;
+  background: #116a33;
+  border-color: #116a33;
+  transform: translateY(-1px);
 }
 ```
 
@@ -116,48 +134,65 @@ body {
 
 ```css
 .btn-secondary {
-  background: #09090b;
-  color: white;
+  background: #151514;
+  border: 1px solid #151514;
+  color: #ffffff;
 }
 
 .btn-secondary:hover {
-  background: #27272a;
-}
-```
-
-### Outline Button
-
-```html
-<button class="btn btn-outline">Cancel</button>
-```
-
-```css
-.btn-outline {
-  background: transparent;
-  color: #09090b;
-  border: 1px solid #e4e4e7;
-}
-
-.btn-outline:hover {
-  background: #f4f4f5;
+  background: #000000;
+  border-color: #000000;
+  transform: translateY(-1px);
 }
 ```
 
 ### Ghost Button
 
+The site's standard secondary action: a hairline box that gains a
+background and a darker edge on hover.
+
 ```html
-<button class="btn btn-ghost">View More</button>
+<button class="btn btn-ghost">Cancel</button>
 ```
 
 ```css
 .btn-ghost {
   background: transparent;
-  color: #71717a;
+  border: 1px solid #e6e6e4;
+  color: #151514;
 }
 
 .btn-ghost:hover {
-  background: #f4f4f5;
-  color: #09090b;
+  background: #f1f1f0;
+  border-color: #6f706f;
+  transform: translateY(-1px);
+}
+```
+
+### Text Link
+
+Ink until hover. Green link text inside a paragraph would break the
+one-hue rule, so the colour arrives only on interaction.
+
+```html
+<a class="link" href="#">Read the case study</a>
+```
+
+```css
+.link {
+  align-items: center;
+  color: #151514;
+  display: inline-flex;
+  font-size: 14px;
+  font-weight: 500;
+  gap: 6px;
+  text-decoration: none;
+}
+
+.link:hover {
+  color: #116a33;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 ```
 
@@ -170,11 +205,14 @@ body {
 ```css
 .btn-destructive {
   background: #dc2626;
-  color: white;
+  border: 1px solid #dc2626;
+  color: #ffffff;
 }
 
 .btn-destructive:hover {
   background: #b91c1c;
+  border-color: #b91c1c;
+  transform: translateY(-1px);
 }
 ```
 
@@ -188,15 +226,18 @@ body {
 
 ```css
 .btn-sm {
-  padding: 8px 16px;
-  font-size: 14px;
+  padding: 8px 15px;
+  font-size: 13px;
 }
 
 .btn-lg {
-  padding: 16px 32px;
-  font-size: 18px;
+  padding: 13px 24px;
+  font-size: 15px;
 }
 ```
+
+The steps are deliberately small. Buttons are not the loudest thing on
+a page; the headline is.
 
 ---
 
@@ -213,20 +254,26 @@ body {
 </span>
 ```
 
+Badges are **square**, mono, and quiet. A pill reads as a marketing
+sticker; a square reads as a stamp on a document, which is the register
+the site is in.
+
 ```css
 .badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 12px;
-  font-size: 14px;
+  padding: 3px 8px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
   font-weight: 500;
-  border-radius: 9999px;
+  letter-spacing: 0.06em;
+  /* no border-radius */
 }
 
 .badge-primary {
-  background: #f0fdf4;
-  color: #16a34a;
+  background: #edf4ed;
+  color: #15803d;
 }
 ```
 
@@ -238,8 +285,8 @@ body {
 
 ```css
 .badge-secondary {
-  background: #f4f4f5;
-  color: #71717a;
+  background: #f1f1f0;
+  color: #6f706f;
 }
 ```
 
@@ -256,8 +303,8 @@ body {
 
 ```css
 .badge-success {
-  background: #f0fdf4;
-  color: #22c55e;
+  background: #edf4ed;
+  color: #15803d;
 }
 ```
 
@@ -270,8 +317,194 @@ body {
 ```css
 .badge-outline {
   background: transparent;
-  color: #71717a;
-  border: 1px solid #e4e4e7;
+  color: #6f706f;
+  border: 1px solid #e6e6e4;
+}
+```
+
+---
+
+## Verdicts
+
+The site reports outcomes constantly — a run passed, a step failed, a
+check needs a human. The verdict marker is how.
+
+```html
+<span class="verdict">PASSED</span>
+<span class="verdict verdict-fail">FAILED</span>
+<span class="verdict verdict-warn">WARN</span>
+```
+
+```css
+.verdict {
+  align-items: center;
+  background: #edf4ed;
+  color: #15803d;
+  display: inline-flex;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  gap: 6px;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  /* square: no border-radius */
+}
+
+.verdict-fail { background: #fdeaea; color: #dc2626; }
+.verdict-warn { background: #fdf1e1; color: #b45309; }
+```
+
+**The word is part of the component.** Because the accent green and the
+pass green are the same hue, colour alone can never carry the verdict —
+a green dot with no word is ambiguous to anyone with a colour vision
+deficiency, and meaningless in a printed report. Always write `PASSED`,
+`FAILED`, `WARN`.
+
+---
+
+## Sections
+
+### Eyebrow
+
+The section kicker: mono, uppercase, wide-tracked, with a small green
+tick. On a text-only section that tick is the only colour on screen.
+
+```html
+<p class="eyebrow">How it works</p>
+```
+
+```css
+.eyebrow {
+  align-items: center;
+  color: #6f706f;
+  display: flex;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11.5px;
+  font-weight: 500;
+  gap: 10px;
+  letter-spacing: 0.14em;
+  margin: 0 0 20px;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  background: #15803d;
+  border-radius: 1px;
+  content: "";
+  flex: none;
+  height: 2px;
+  width: 14px;
+}
+```
+
+Suppress the tick where it would fight a photograph or a tinted panel.
+
+### Section rhythm
+
+Sections are separated by a 1px rule or by a background step — never by
+whitespace alone, and never by a shadow.
+
+```css
+.section       { padding: 76px 0; }
+.section-tight { padding: 52px 0; }
+.rule          { border-top: 1px solid #e6e6e4; }
+.band          { background: #f1f1f0; }
+.container     { margin: 0 auto; max-width: 1320px; padding: 0 28px; width: 100%; }
+```
+
+### Hairline grid
+
+Cards in a row share their rules. A 1px gap over a `--border` background
+lets the page show through, so adjacent cells never double up their
+edges and the block reads as one ruled table.
+
+```html
+<div class="grid three">
+  <div><h3>Validate</h3><p>Prove the system works end to end.</p></div>
+  <div><h3>Document</h3><p>The manual writes itself.</p></div>
+  <div><h3>Operate</h3><p>Keep it earning in the field.</p></div>
+</div>
+```
+
+```css
+.grid {
+  background: #e6e6e4;
+  border: 1px solid #e6e6e4;
+  display: grid;
+  gap: 1px;
+}
+
+.grid > * { background: #fafafa; padding: 24px 22px; }
+.grid.two   { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid.four  { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+```
+
+Prefer this over a row of separate rounded cards.
+
+---
+
+## Evidence
+
+Dark means the content is a real run artifact — a log, a report, a
+terminal. Dark is not a theme and not a mood. **If the content is not
+evidence, it is not dark.**
+
+```html
+<div class="scope">
+  <div class="scope-bar"><span>summary_report.md</span><span>214 tests · 4m 12s</span></div>
+  <div class="scope-body"><pre>
+step 041  login              <span class="ok">PASSED</span>  5.8s
+step 137  refunds            <span class="bad">FAILED</span>  9.7s
+step 138  refunds (retry)    <span class="warn">WARN</span>    2.1s
+</pre></div>
+</div>
+```
+
+```css
+.scope {
+  background: #131312;
+  border: 1px solid #2a2a28;
+  color: #d7d7d4;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12.5px;
+  line-height: 1.75;
+  overflow: hidden;
+}
+
+.scope-bar {
+  align-items: center;
+  background: #1a1a19;
+  border-bottom: 1px solid #2a2a28;
+  color: #85857f;
+  display: flex;
+  font-size: 11px;
+  gap: 10px;
+  justify-content: space-between;
+  letter-spacing: 0.08em;
+  padding: 9px 14px;
+  text-transform: uppercase;
+}
+
+.scope-body { overflow-x: auto; padding: 16px 14px; }
+.scope .dim  { color: #85857f; }
+.scope .ok   { color: #4ade80; }
+.scope .warn { color: #fbbf24; }
+.scope .bad  { color: #f87171; }
+```
+
+### Ruled field
+
+Lab graph paper. The ruled surface is the measurement rule of a plotted
+run, so it sits *under* evidence — never as a page texture.
+
+```css
+.ruled {
+  background-color: #f7f8fa;
+  background-image:
+    linear-gradient(rgba(21, 30, 45, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(21, 30, 45, 0.055) 1px, transparent 1px);
+  background-size: 22px 22px;
 }
 ```
 
@@ -288,12 +521,15 @@ body {
 </div>
 ```
 
+Square by default, and no shadow: structure comes from the hairline.
+Reach for a radius only on windows and plates that depict a real
+application surface.
+
 ```css
 .card {
-  background: white;
-  border: 1px solid #e4e4e7;
-  border-radius: 12px;
-  padding: 24px;
+  background: #fafafa;
+  border: 1px solid #e6e6e4;
+  padding: 24px 22px;
 }
 
 .card-title {
@@ -303,7 +539,7 @@ body {
 }
 
 .card-description {
-  color: #71717a;
+  color: #6f706f;
   font-size: 14px;
   line-height: 1.5;
 }
@@ -331,13 +567,13 @@ body {
 .card-icon {
   width: 48px;
   height: 48px;
-  background: #f0fdf4;
-  border-radius: 12px;
+  background: #edf4ed;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto 16px;
-  color: #16a34a;
+  color: #15803d;
 }
 ```
 
@@ -358,12 +594,12 @@ body {
 }
 
 .card-hover:hover {
-  border-color: #16a34a;
-  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.1);
+  border-color: #15803d;
+  box-shadow: 0 4px 12px rgba(21, 128, 61, 0.1);
 }
 
 .card-link {
-  color: #16a34a;
+  color: #15803d;
   font-size: 14px;
   font-weight: 500;
   margin-top: 16px;
@@ -384,25 +620,25 @@ body {
   </div>
   <ul class="pricing-features">
     <li>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2">
         <path d="M20 6L9 17l-5-5"/>
       </svg>
       Unlimited agents
     </li>
     <li>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2">
         <path d="M20 6L9 17l-5-5"/>
       </svg>
       On-premise deployment
     </li>
     <li>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2">
         <path d="M20 6L9 17l-5-5"/>
       </svg>
       Custom model integration
     </li>
     <li>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2">
         <path d="M20 6L9 17l-5-5"/>
       </svg>
       Dedicated support
@@ -428,19 +664,19 @@ body {
 }
 
 .pricing-description {
-  color: #71717a;
+  color: #6f706f;
   font-size: 14px;
 }
 
 .pricing-price {
   margin-bottom: 24px;
   padding-bottom: 24px;
-  border-bottom: 1px solid #e4e4e7;
+  border-bottom: 1px solid #e6e6e4;
 }
 
 .price-amount {
   font-size: 36px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .pricing-features {
@@ -488,20 +724,20 @@ body {
   padding: 12px 16px;
   font-size: 16px;
   font-family: inherit;
-  border: 1px solid #e4e4e7;
-  border-radius: 8px;
-  background: white;
+  border: 1px solid #e6e6e4;
+  border-radius: 6px;
+  background: #fafafa;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .form-input:focus {
   outline: none;
-  border-color: #16a34a;
-  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.1);
+  border-color: #15803d;
+  box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.1);
 }
 
 .form-input::placeholder {
-  color: #a1a1aa;
+  color: #9c9d9b;
 }
 ```
 
@@ -518,7 +754,7 @@ body {
 ```css
 .form-helper {
   font-size: 12px;
-  color: #71717a;
+  color: #6f706f;
   margin-top: 6px;
 }
 ```
@@ -571,9 +807,9 @@ body {
   padding: 12px 16px;
   font-size: 16px;
   font-family: inherit;
-  border: 1px solid #e4e4e7;
-  border-radius: 8px;
-  background: white;
+  border: 1px solid #e6e6e4;
+  border-radius: 6px;
+  background: #fafafa;
   cursor: pointer;
   appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2371717a' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
@@ -584,8 +820,8 @@ body {
 
 .form-select:focus {
   outline: none;
-  border-color: #16a34a;
-  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.1);
+  border-color: #15803d;
+  box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.1);
 }
 ```
 
@@ -615,7 +851,7 @@ body {
 .checkbox-mark {
   width: 20px;
   height: 20px;
-  border: 2px solid #e4e4e7;
+  border: 2px solid #e6e6e4;
   border-radius: 4px;
   display: flex;
   align-items: center;
@@ -624,8 +860,8 @@ body {
 }
 
 .form-checkbox input:checked + .checkbox-mark {
-  background: #16a34a;
-  border-color: #16a34a;
+  background: #15803d;
+  border-color: #15803d;
 }
 
 .form-checkbox input:checked + .checkbox-mark::after {
@@ -698,7 +934,7 @@ body {
   <div class="header-content">
     <a href="/" class="header-logo">
       <svg viewBox="0 0 140 140" width="32" height="32" fill="none">
-        <path fill-rule="evenodd" clip-rule="evenodd" d="M140.862 70.482C140.862 109.231 109.45 140.643 70.702 140.643C31.953 140.643 0.541 109.231 0.541 70.482C0.541 31.733 31.953 0.321 70.702 0.321C109.45 0.321 140.862 31.733 140.862 70.482ZM80.975 26.991C77.985 24.001 73.93 22.321 69.701 22.321C65.473 22.321 61.418 24.001 58.428 26.991C55.438 29.981 53.758 34.037 53.758 38.265V54.209H37.814C33.586 54.209 29.53 55.889 26.54 58.879C23.55 61.869 21.871 65.924 21.871 70.153C21.871 74.381 23.55 78.436 26.54 81.426C29.53 84.416 33.586 86.096 37.814 86.096C42.043 86.096 46.098 84.416 49.088 81.426C52.078 78.436 53.758 74.381 53.758 70.153V54.209H85.645V86.096H69.701C66.548 86.096 63.465 87.032 60.843 88.783C58.222 90.535 56.178 93.025 54.972 95.939C53.765 98.852 53.449 102.057 54.065 105.15C54.68 108.243 56.198 111.083 58.428 113.313C60.657 115.543 63.498 117.061 66.591 117.676C69.684 118.292 72.889 117.976 75.802 116.769C78.716 115.563 81.206 113.519 82.958 110.897C84.709 108.276 85.645 105.193 85.645 102.04V86.096C103.256 86.096 117.533 71.82 117.533 54.209H85.645V38.265C85.645 34.036 83.965 29.981 80.975 26.991Z" fill="#282650"/>
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M140.862 70.482C140.862 109.231 109.45 140.643 70.702 140.643C31.953 140.643 0.541 109.231 0.541 70.482C0.541 31.733 31.953 0.321 70.702 0.321C109.45 0.321 140.862 31.733 140.862 70.482ZM80.975 26.991C77.985 24.001 73.93 22.321 69.701 22.321C65.473 22.321 61.418 24.001 58.428 26.991C55.438 29.981 53.758 34.037 53.758 38.265V54.209H37.814C33.586 54.209 29.53 55.889 26.54 58.879C23.55 61.869 21.871 65.924 21.871 70.153C21.871 74.381 23.55 78.436 26.54 81.426C29.53 84.416 33.586 86.096 37.814 86.096C42.043 86.096 46.098 84.416 49.088 81.426C52.078 78.436 53.758 74.381 53.758 70.153V54.209H85.645V86.096H69.701C66.548 86.096 63.465 87.032 60.843 88.783C58.222 90.535 56.178 93.025 54.972 95.939C53.765 98.852 53.449 102.057 54.065 105.15C54.68 108.243 56.198 111.083 58.428 113.313C60.657 115.543 63.498 117.061 66.591 117.676C69.684 118.292 72.889 117.976 75.802 116.769C78.716 115.563 81.206 113.519 82.958 110.897C84.709 108.276 85.645 105.193 85.645 102.04V86.096C103.256 86.096 117.533 71.82 117.533 54.209H85.645V38.265C85.645 34.036 83.965 29.981 80.975 26.991Z" fill="#14181d"/>
       </svg>
       <span>AskUI</span>
     </a>
@@ -719,7 +955,7 @@ body {
   top: 0;
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(8px);
-  border-bottom: 1px solid #e4e4e7;
+  border-bottom: 1px solid #e6e6e4;
   z-index: 100;
 }
 
@@ -739,7 +975,7 @@ body {
   text-decoration: none;
   font-weight: 600;
   font-size: 18px;
-  color: #09090b;
+  color: #151514;
 }
 
 .header-nav {
@@ -748,7 +984,7 @@ body {
 }
 
 .nav-link {
-  color: #71717a;
+  color: #6f706f;
   text-decoration: none;
   font-size: 14px;
   font-weight: 500;
@@ -756,7 +992,7 @@ body {
 }
 
 .nav-link:hover {
-  color: #09090b;
+  color: #151514;
 }
 ```
 
@@ -794,7 +1030,7 @@ body {
 .hero {
   padding: 120px 24px;
   text-align: center;
-  background: linear-gradient(to bottom, #f0fdf4 0%, #ffffff 100%);
+  background: linear-gradient(to bottom, #edf4ed 0%, #ffffff 100%);
 }
 
 .hero-content {
@@ -807,8 +1043,8 @@ body {
   align-items: center;
   gap: 8px;
   padding: 8px 16px;
-  background: white;
-  border: 1px solid #e4e4e7;
+  background: #fafafa;
+  border: 1px solid #e6e6e4;
   border-radius: 9999px;
   font-size: 14px;
   font-weight: 500;
@@ -818,13 +1054,13 @@ body {
 .badge-dot {
   width: 8px;
   height: 8px;
-  background: #16a34a;
+  background: #15803d;
   border-radius: 50%;
 }
 
 .hero-title {
   font-size: 56px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.02em;
   margin-bottom: 24px;
@@ -832,7 +1068,7 @@ body {
 
 .hero-description {
   font-size: 20px;
-  color: #71717a;
+  color: #6f706f;
   line-height: 1.6;
   margin-bottom: 40px;
 }
@@ -867,19 +1103,19 @@ body {
     </a>
     <div class="cta-badges">
       <div class="cta-badge">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2">
           <path d="M20 6L9 17l-5-5"/>
         </svg>
         BYOM Support
       </div>
       <div class="cta-badge">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2">
           <path d="M20 6L9 17l-5-5"/>
         </svg>
         ISO27001 Certified
       </div>
       <div class="cta-badge">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2">
           <path d="M20 6L9 17l-5-5"/>
         </svg>
         Any Device
@@ -893,8 +1129,8 @@ body {
 .cta-light {
   padding: 80px 24px;
   text-align: center;
-  background: #f4f4f5;
-  border-radius: 24px;
+  background: #f1f1f0;
+  border-radius: 10px;
   position: relative;
   overflow: hidden;
 }
@@ -904,8 +1140,8 @@ body {
   position: absolute;
   inset: 0;
   background-image: 
-    linear-gradient(rgba(228, 228, 231, 0.5) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(228, 228, 231, 0.5) 1px, transparent 1px);
+    linear-gradient(rgba(230, 230, 228, 0.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(230, 230, 228, 0.5) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
@@ -917,16 +1153,16 @@ body {
 
 .cta-title {
   font-size: 42px;
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: 16px;
 }
 
 .text-primary {
-  color: #16a34a;
+  color: #15803d;
 }
 
 .cta-description {
-  color: #71717a;
+  color: #6f706f;
   font-size: 18px;
   margin-bottom: 32px;
 }
@@ -943,7 +1179,7 @@ body {
   align-items: center;
   gap: 8px;
   font-size: 14px;
-  color: #71717a;
+  color: #6f706f;
 }
 ```
 
@@ -961,14 +1197,14 @@ body {
 .cta-dark {
   padding: 80px 48px;
   text-align: center;
-  background: linear-gradient(135deg, #18181b 0%, #09090b 100%);
-  border-radius: 24px;
+  background: linear-gradient(135deg, #1a1a19 0%, #131312 100%);
+  border-radius: 10px;
   color: white;
 }
 
 .cta-dark h2 {
   font-size: 36px;
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: 16px;
 }
 
@@ -992,7 +1228,7 @@ body {
       <div class="footer-brand">
         <div class="footer-logo">
           <svg viewBox="0 0 140 140" width="32" height="32" fill="none">
-            <path fill-rule="evenodd" clip-rule="evenodd" d="M140.862 70.482C140.862 109.231 109.45 140.643 70.702 140.643C31.953 140.643 0.541 109.231 0.541 70.482C0.541 31.733 31.953 0.321 70.702 0.321C109.45 0.321 140.862 31.733 140.862 70.482ZM80.975 26.991C77.985 24.001 73.93 22.321 69.701 22.321C65.473 22.321 61.418 24.001 58.428 26.991C55.438 29.981 53.758 34.037 53.758 38.265V54.209H37.814C33.586 54.209 29.53 55.889 26.54 58.879C23.55 61.869 21.871 65.924 21.871 70.153C21.871 74.381 23.55 78.436 26.54 81.426C29.53 84.416 33.586 86.096 37.814 86.096C42.043 86.096 46.098 84.416 49.088 81.426C52.078 78.436 53.758 74.381 53.758 70.153V54.209H85.645V86.096H69.701C66.548 86.096 63.465 87.032 60.843 88.783C58.222 90.535 56.178 93.025 54.972 95.939C53.765 98.852 53.449 102.057 54.065 105.15C54.68 108.243 56.198 111.083 58.428 113.313C60.657 115.543 63.498 117.061 66.591 117.676C69.684 118.292 72.889 117.976 75.802 116.769C78.716 115.563 81.206 113.519 82.958 110.897C84.709 108.276 85.645 105.193 85.645 102.04V86.096C103.256 86.096 117.533 71.82 117.533 54.209H85.645V38.265C85.645 34.036 83.965 29.981 80.975 26.991Z" fill="#282650"/>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M140.862 70.482C140.862 109.231 109.45 140.643 70.702 140.643C31.953 140.643 0.541 109.231 0.541 70.482C0.541 31.733 31.953 0.321 70.702 0.321C109.45 0.321 140.862 31.733 140.862 70.482ZM80.975 26.991C77.985 24.001 73.93 22.321 69.701 22.321C65.473 22.321 61.418 24.001 58.428 26.991C55.438 29.981 53.758 34.037 53.758 38.265V54.209H37.814C33.586 54.209 29.53 55.889 26.54 58.879C23.55 61.869 21.871 65.924 21.871 70.153C21.871 74.381 23.55 78.436 26.54 81.426C29.53 84.416 33.586 86.096 37.814 86.096C42.043 86.096 46.098 84.416 49.088 81.426C52.078 78.436 53.758 74.381 53.758 70.153V54.209H85.645V86.096H69.701C66.548 86.096 63.465 87.032 60.843 88.783C58.222 90.535 56.178 93.025 54.972 95.939C53.765 98.852 53.449 102.057 54.065 105.15C54.68 108.243 56.198 111.083 58.428 113.313C60.657 115.543 63.498 117.061 66.591 117.676C69.684 118.292 72.889 117.976 75.802 116.769C78.716 115.563 81.206 113.519 82.958 110.897C84.709 108.276 85.645 105.193 85.645 102.04V86.096C103.256 86.096 117.533 71.82 117.533 54.209H85.645V38.265C85.645 34.036 83.965 29.981 80.975 26.991Z" fill="#14181d"/>
           </svg>
         </div>
         <p>Enterprise-ready computer use agent infrastructure.</p>
@@ -1050,8 +1286,8 @@ body {
 
 ```css
 .footer {
-  background: white;
-  border-top: 1px solid #e4e4e7;
+  background: #fafafa;
+  border-top: 1px solid #e6e6e4;
   padding: 64px 24px 32px;
 }
 
@@ -1067,7 +1303,7 @@ body {
 }
 
 .footer-brand p {
-  color: #71717a;
+  color: #6f706f;
   font-size: 14px;
   margin-top: 16px;
   max-width: 280px;
@@ -1082,18 +1318,18 @@ body {
 .social-icon {
   width: 36px;
   height: 36px;
-  border: 1px solid #e4e4e7;
+  border: 1px solid #e6e6e4;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #71717a;
+  color: #6f706f;
   transition: all 0.2s;
 }
 
 .social-icon:hover {
-  border-color: #09090b;
-  color: #09090b;
+  border-color: #151514;
+  color: #151514;
 }
 
 .footer-links {
@@ -1120,18 +1356,18 @@ body {
 }
 
 .footer-column a {
-  color: #71717a;
+  color: #6f706f;
   text-decoration: none;
   font-size: 14px;
   transition: color 0.2s;
 }
 
 .footer-column a:hover {
-  color: #09090b;
+  color: #151514;
 }
 
 .footer-bottom {
-  border-top: 1px solid #e4e4e7;
+  border-top: 1px solid #e6e6e4;
   padding-top: 32px;
   display: flex;
   justify-content: space-between;
@@ -1140,7 +1376,7 @@ body {
 
 .footer-bottom p {
   font-size: 14px;
-  color: #71717a;
+  color: #6f706f;
 }
 
 .footer-legal {
@@ -1150,23 +1386,23 @@ body {
 }
 
 .footer-legal a {
-  color: #71717a;
+  color: #6f706f;
   text-decoration: none;
   font-size: 14px;
 }
 
 .footer-legal a:hover {
-  color: #09090b;
+  color: #151514;
 }
 
 .footer-badge {
-  background: #f4f4f5;
-  color: #71717a;
+  background: #f1f1f0;
+  color: #6f706f;
   padding: 6px 12px;
   border-radius: 4px;
   font-size: 12px;
   font-weight: 600;
-  border: 1px solid #e4e4e7;
+  border: 1px solid #e6e6e4;
 }
 ```
 
@@ -1179,25 +1415,25 @@ body {
 ```html
 <div class="trust-section">
   <div class="trust-badge">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2">
       <path d="M20 6L9 17l-5-5"/>
     </svg>
     ISO 27001 Certified
   </div>
   <div class="trust-badge">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2">
       <path d="M20 6L9 17l-5-5"/>
     </svg>
     GDPR Compliant
   </div>
   <div class="trust-badge">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2">
       <path d="M20 6L9 17l-5-5"/>
     </svg>
     On-Premise Available
   </div>
   <div class="trust-badge">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2">
       <path d="M20 6L9 17l-5-5"/>
     </svg>
     BYOM Support
@@ -1212,8 +1448,8 @@ body {
   flex-wrap: wrap;
   gap: 32px;
   padding: 32px;
-  background: #f4f4f5;
-  border-radius: 12px;
+  background: #f1f1f0;
+  border-radius: 10px;
 }
 
 .trust-badge {
@@ -1222,7 +1458,7 @@ body {
   gap: 10px;
   font-size: 14px;
   font-weight: 500;
-  color: #09090b;
+  color: #151514;
 }
 ```
 
@@ -1249,7 +1485,7 @@ body {
   display: flex;
   gap: 12px;
   padding: 16px;
-  border-radius: 8px;
+  border-radius: 6px;
 }
 
 .alert strong {
@@ -1263,7 +1499,7 @@ body {
 }
 
 .alert-success {
-  background: #f0fdf4;
+  background: #edf4ed;
   border: 1px solid #bbf7d0;
   color: #166534;
 }
@@ -1287,7 +1523,7 @@ body {
 
 ```css
 .alert-error {
-  background: #fef2f2;
+  background: #fdeaea;
   border: 1px solid #fecaca;
   color: #991b1b;
 }
@@ -1345,7 +1581,7 @@ body {
       <td>—</td>
       <td>—</td>
       <td>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2">
           <path d="M20 6L9 17l-5-5"/>
         </svg>
       </td>
@@ -1355,7 +1591,7 @@ body {
       <td>—</td>
       <td>—</td>
       <td>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2">
           <path d="M20 6L9 17l-5-5"/>
         </svg>
       </td>
@@ -1374,14 +1610,14 @@ body {
 .table th {
   text-align: left;
   padding: 12px 16px;
-  background: #f4f4f5;
+  background: #f1f1f0;
   font-weight: 600;
-  border-bottom: 1px solid #e4e4e7;
+  border-bottom: 1px solid #e6e6e4;
 }
 
 .table td {
   padding: 12px 16px;
-  border-bottom: 1px solid #e4e4e7;
+  border-bottom: 1px solid #e6e6e4;
 }
 
 .table tbody tr:hover {
@@ -1434,8 +1670,8 @@ body {
 }
 
 .modal {
-  background: white;
-  border-radius: 12px;
+  background: #fafafa;
+  border-radius: 10px;
   width: 100%;
   max-width: 480px;
   box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
@@ -1446,7 +1682,7 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 20px 24px;
-  border-bottom: 1px solid #e4e4e7;
+  border-bottom: 1px solid #e6e6e4;
 }
 
 .modal-header h3 {
@@ -1459,12 +1695,12 @@ body {
   background: none;
   border: none;
   cursor: pointer;
-  color: #71717a;
+  color: #6f706f;
   padding: 4px;
 }
 
 .modal-close:hover {
-  color: #09090b;
+  color: #151514;
 }
 
 .modal-body {
@@ -1472,7 +1708,7 @@ body {
 }
 
 .modal-body p {
-  color: #71717a;
+  color: #6f706f;
   margin-bottom: 24px;
 }
 
@@ -1481,7 +1717,7 @@ body {
   justify-content: flex-end;
   gap: 12px;
   padding: 16px 24px;
-  border-top: 1px solid #e4e4e7;
+  border-top: 1px solid #e6e6e4;
 }
 ```
 
