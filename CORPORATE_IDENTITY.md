@@ -110,6 +110,36 @@ run, so it goes *under* evidence and is never a page texture.
 | **Term text** | `#333a44` |
 | **Term muted** | `#79818e` |
 
+### AskUI Desktop screen values
+
+AskUI Desktop departs from the palette above in four places. The brand values
+stay as they are: they are read out of askui.com, and the site is right. These
+are the values the desktop app uses on screen, decided on 2026-11-24 because
+the brand values read as a grey veil in a working app. The app's design system
+holds them (`src/AskUI.DesignSystem/wwwroot/css/tokens.css` in
+askui/integrated-task-platform, design 0056).
+
+| Token | Brand | AskUI Desktop | Why |
+|---|---|---|---|
+| `--primary` | `#15803d` | `#00843d` (hover `#006e33`, soft `#eef5f0`) | The brand green read dull on screen. White type on it is 4.8:1. Button labels are set in 600. |
+| `--background`, `--card` | `#fafafa` | `#ffffff` | The content plane is white. The rail and panes are one step darker (`#f4f4f3`), so the content stands out from the frame. |
+| `--muted-foreground` | `#6f706f` | `#5c5d5c` | Secondary text has to read, not recede: 6.6:1 on white. |
+| Running text | `--foreground` | `--body-foreground` `#2f302f` | Headings and values stay `#111110`; long text is one step softer. |
+
+Two rules the app adds on top of rule 1:
+
+- **A status is an icon in its tone plus its word.** Each tone has its own
+  icon (a tick for passed, a triangle for warning, a cross for failed …), so a
+  state reads by shape as well as colour. Only the icon carries the colour; the
+  word stays in body text, so it meets 4.5:1 in every tone. Where a row only
+  counts outcomes (the run history), the icon and the number stand alone and
+  the word is in the tooltip.
+- **Structure comes from hairlines and space.** No shadows, and no lines
+  between sections: each section opens with its heading.
+
+If the brand adopts any of these values for the site, change the palette
+above and drop its row here.
+
 ### Dark
 
 askui.com has **no dark mode**. The `.dark` block in `assets/colors.css`
